@@ -1,6 +1,8 @@
 import { ClassValue, clsx } from 'clsx'
 import { twMerge } from 'tailwind-merge'
 
+import { siteConfig } from '@/config/site'
+
 /**
  * Combines and merges multiple CSS class names or values using the classix and tailwind-merge libraries.
  * This function takes any number of arguments and passes them to the cx function from classix,
@@ -34,7 +36,7 @@ export const getDateTimeFormat = (date: Date | string | number): string => {
 }
 
 export function absoluteUrl(path: string) {
-  return `${process.env.NEXT_PUBLIC_BASE_URL}${path}`
+  return `${siteConfig.url.origin}${path}`
 }
 
 export function imageKitLoader({

@@ -1,5 +1,3 @@
-import Script from 'next/script'
-
 export default function JsonLd({
   id,
   children,
@@ -8,12 +6,12 @@ export default function JsonLd({
   children: object
 }) {
   return (
-    <>
-      <Script
-        id={id}
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(children) }}
-      />
-    </>
+    <script
+      id={id}
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(children).replace(/</g, '\\u003c'),
+      }}
+    />
   )
 }

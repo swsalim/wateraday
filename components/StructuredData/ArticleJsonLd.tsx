@@ -38,7 +38,7 @@ export default function ArticleJsonLd({
           name: 'Water a Day',
           logo: {
             '@type': 'ImageObject',
-            url: absoluteUrl('/images/logo.png'),
+            url: absoluteUrl('/icons/logo-square.png'),
           },
         },
       }}

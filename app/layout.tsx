@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   metadataBase: siteConfig.url,
   alternates: {
-    canonical: '/',
+    canonical: siteConfig.url.href,
   },
   authors: [
     {
@@ -96,7 +96,7 @@ export default function RootLayout({
         <link rel="preconnect" href="//ik.imagekit.io" />
         <link rel="dns-prefetch" href="//ik.imagekit.io" />
         <LogoJsonLd
-          logo={absoluteUrl('/images/logo.png')}
+          logo={absoluteUrl('/icons/logo-square.png')}
           url={absoluteUrl('/')}
         />
         <Script

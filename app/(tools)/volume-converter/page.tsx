@@ -26,7 +26,7 @@ const config = {
   title: 'Liquid Volume Converter',
   description:
     'Convert between barrels, cubic feet, gallons, liters, pints, tablespoons and other metric and imperial liquid volume units',
-  url: '/volume-converter',
+  url: absoluteUrl('/volume-converter'),
 }
 
 export const metadata: Metadata = {
@@ -41,9 +41,7 @@ export const metadata: Metadata = {
     url: config.url,
     images: [
       {
-        url: new URL(
-          `${process.env.NEXT_PUBLIC_BASE_URL}/api/og?title=${config.title}`
-        ),
+        url: new URL(absoluteUrl(`/api/og?title=${config.title}`)),
         width: siteConfig.openGraph.width,
         height: siteConfig.openGraph.height,
         alt: siteConfig.openGraph.imageAlt,
@@ -59,9 +57,7 @@ export const metadata: Metadata = {
     creator: siteConfig.creator,
     images: [
       {
-        url: new URL(
-          `${process.env.NEXT_PUBLIC_BASE_URL}/api/og?title=${config.title}`
-        ),
+        url: new URL(absoluteUrl(`/api/og?title=${config.title}`)),
         width: siteConfig.openGraph.width,
         height: siteConfig.openGraph.height,
         alt: siteConfig.openGraph.imageAlt,
@@ -81,7 +77,7 @@ export default async function Home() {
         title={config.title}
         cover={absoluteUrl(`/api/og?title=${config.title}`)}
         publishedAt="2022-04-22"
-        reviewedBy="Admin"
+        reviewedBy="Yuyu"
       />
       <div className="relative overflow-hidden border-b border-rule bg-linear-to-b from-accent-soft/50 via-paper to-paper">
         <WaveField className="bottom-0 h-20 md:h-28" />
@@ -210,6 +206,14 @@ export default async function Home() {
               a complete list of conversion ratios. Once you&apos;ve found the
               conversion ratio, multiply the value you want to convert by the
               conversion ratio.
+            </p>
+            <p>
+              For a daily drinking target, use the{' '}
+              <Link href="/#calculator">water intake calculator</Link>. A common
+              pair is{' '}
+              <Link href="/volume/liter/us-liquid-gallon">liters to gallons</Link>
+              . Signs of falling behind on fluids are covered in{' '}
+              <Link href="/dehydration">dehydration</Link>.
             </p>
           </Prose>
         </Container>

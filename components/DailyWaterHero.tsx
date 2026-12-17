@@ -48,7 +48,15 @@ export function DailyWaterHero() {
   const [heightCm, setHeightCm] = useState(170)
   const [activity, setActivity] = useState<Activity>('occasional')
   const [units, setUnits] = useState<UnitSystem>('metric')
-  const [ml, setMl] = useState(0)
+  const [ml, setMl] = useState(() =>
+    calculateWaterIntakeMl({
+      gender: 'male',
+      age: 28,
+      weight: 70,
+      height: 170,
+      activity: 'occasional',
+    })
+  )
 
   useEffect(() => {
     const next = calculateWaterIntakeMl({
@@ -82,13 +90,16 @@ export function DailyWaterHero() {
       <div className="mx-auto grid min-h-[100dvh] max-w-[1400px] grid-cols-1 items-center gap-10 px-4 pb-16 pt-8 md:gap-12 md:px-8 md:pb-20 md:pt-10 lg:grid-cols-12 lg:gap-8 lg:pt-6">
         {/* Copy */}
         <div className="min-w-0 lg:col-span-5">
-          <h1 className="font-heading text-[length:var(--text-hero)] font-bold leading-[0.92] tracking-[-0.04em] text-ink [overflow-wrap:anywhere]">
-            <span className="block">How much</span>
-            <span className="block text-ocean">water</span>
-            <span className="block">is your day?</span>
+          <h1 className="font-heading text-[clamp(2.25rem,5vw,3.75rem)] font-bold leading-[1.02] tracking-[-0.03em] text-ink [overflow-wrap:anywhere]">
+            Water Intake Calculator:{' '}
+            <span className="text-ocean">
+              How Much Water Should You Drink a Day?
+            </span>
           </h1>
-          <p className="mt-5 max-w-[36ch] text-base leading-relaxed text-ink-2 md:text-lg">
-            Find your estimated daily water intake in seconds.
+          <p className="mt-5 max-w-[44ch] text-base leading-relaxed text-ink-2 md:text-lg">
+            Find your estimated daily water intake in seconds. Set your
+            weight, height, age, sex and activity in this water intake
+            calculator, and see your estimate in litres, cups and glasses.
           </p>
 
           {/* Unit toggle */}
@@ -241,7 +252,7 @@ export function DailyWaterHero() {
           </ul>
         </div>
       </div>
-      <WaveDivider fillClassName="fill-ice dark:fill-paper-2" />
+      <WaveDivider fillClassName="fill-foam dark:fill-surface" />
     </section>
   )
 }

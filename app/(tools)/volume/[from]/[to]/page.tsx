@@ -1,4 +1,5 @@
 /* Hallmark · genre: editorial · macrostructure: Workbench · design-system: design.md · designed-as-app */
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Metric } from '@/types'
 import Balancer from 'react-wrap-balancer'
@@ -61,9 +62,7 @@ export async function generateMetadata({
       description: config.description,
       images: [
         {
-          url: new URL(
-            `${process.env.NEXT_PUBLIC_BASE_URL}/api/og?title=${config.title}`
-          ),
+          url: new URL(absoluteUrl(`/api/og?title=${config.title}`)),
           width: siteConfig.openGraph.width,
           height: siteConfig.openGraph.height,
           alt: config.title,
@@ -137,7 +136,7 @@ export default async function LiterConversion({
         title={config.title}
         cover={absoluteUrl(`/api/og?title=${config.title}`)}
         publishedAt="2022-04-22"
-        reviewedBy="Admin"
+        reviewedBy="Yuyu"
       />
       <div className="relative overflow-hidden border-b border-rule bg-linear-to-b from-accent-soft/50 via-paper to-paper">
         <WaveField className="bottom-0 h-20 md:h-28" />
@@ -249,18 +248,15 @@ export default async function LiterConversion({
               </Balancer>
 
               <p>
-                {originalMetricName}s and {originalMetricName}s are both units
-                used to measure volume. The conversion between these units uses
-                a standard conversion ratio of{' '}
+                {originalMetricName} and {targetMetricName} both measure
+                volume. 1 {originalMetricName} equals{' '}
                 {parseFloat(getConversionFactor(from, to).toFixed(4))}{' '}
-                {originalMetricName}s per {originalMetricName}.
+                {targetMetricName}.
               </p>
 
               <p>
-                The value of 1 {originalMetricName} equals{' '}
-                {parseFloat(getConversionFactor(from, to).toFixed(4))}{' '}
-                {targetMetricName}s. To convert {originalMetricName}s to{' '}
-                {targetMetricName}s, multiply the {originalMetricName} value by{' '}
+                To convert {originalMetricName} to {targetMetricName}, multiply
+                the {originalMetricName} value by{' '}
                 {parseFloat(getConversionFactor(from, to).toFixed(4))}.
               </p>
 
@@ -283,6 +279,23 @@ export default async function LiterConversion({
                   {convertValue(5, from, to)} {targetMetricName}s
                 </p>
               </div>
+
+              <h3>Related</h3>
+              <ul>
+                <li>
+                  <Link href={`/volume/${to}/${from}`}>
+                    Convert {targetMetricName} to {originalMetricName}
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/volume-converter">Open the volume converter</Link>
+                </li>
+                <li>
+                  <Link href="/#calculator">
+                    Estimate how much water to drink a day
+                  </Link>
+                </li>
+              </ul>
             </Prose>
           </Container>
         </Wrapper>

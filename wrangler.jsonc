@@ -23,11 +23,10 @@
     "binding": "IMAGES"
   },
   "vars": {
-    "NEXT_PUBLIC_BASE_URL": "https://wateraday.com",
+    "NEXT_PUBLIC_BASE_URL": "https://www.wateraday.com",
     "NEXT_PUBLIC_IMAGEKIT_ID": "yuurrific/Wateraday"
   },
   "routes": [
-    { "pattern": "www.wateraday.com/*", "zone_name": "wateraday.com" },
-    { "pattern": "wateraday.com/*", "zone_name": "wateraday.com" }
+    { "pattern": "www.wateraday.com/*", "zone_name": "wateraday.com" }
   ]
 }

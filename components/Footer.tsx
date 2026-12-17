@@ -291,6 +291,14 @@ export function Footer() {
           <p className="text-base leading-relaxed text-ink-2">
             &copy; {new Date().getFullYear()} wateraday.com.
             <span className="ml-2 inline-block">
+              <Link
+                href="/about"
+                className="font-semibold text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              >
+                About
+              </Link>
+            </span>
+            <span className="ml-2 inline-block">
               Built by{' '}
               <a
                 href="https://www.yuurrific.com"

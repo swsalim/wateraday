@@ -1,5 +1,6 @@
 /* Hallmark · genre: editorial · macrostructure: Long Document · design-system: design.md · designed-as-app */
 import type { Metadata } from 'next'
+import Link from 'next/link'
 
 import { siteConfig } from '@/config/site'
 import { absoluteUrl } from '@/lib/utils'
@@ -28,9 +29,7 @@ export const metadata: Metadata = {
     url: config.url,
     images: [
       {
-        url: new URL(
-          `${process.env.NEXT_PUBLIC_BASE_URL}/api/og?title=${config.title}`
-        ),
+        url: new URL(absoluteUrl(`/api/og?title=${config.title}`)),
         width: siteConfig.openGraph.width,
         height: siteConfig.openGraph.height,
         alt: siteConfig.openGraph.imageAlt,
@@ -60,7 +59,7 @@ export default async function Home() {
         title={config.title}
         cover={absoluteUrl(`/api/og?title=${config.title}`)}
         publishedAt="2022-04-22"
-        reviewedBy="Admin"
+        reviewedBy="Yuyu"
       />
       <div className="mx-auto max-w-3xl px-6 py-12 md:px-8 md:py-16">
           <PageHeader
@@ -75,7 +74,11 @@ export default async function Home() {
             <p>
               Dehydration occurs when the body loses more fluid than it takes
               in. It happens when you don&#39;t replace lost fluids by drinking
-              enough water.{' '}
+              enough water. Get a personal target from the{' '}
+              <Link href="/#calculator">water intake calculator</Link>, switch
+              units in the <Link href="/volume-converter">volume converter</Link>
+              , or read <Link href="/about">how the estimate is calculated</Link>
+              .
             </p>
             <p>The most common causes of dehydration include:</p>
             <ul>

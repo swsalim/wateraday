@@ -6,16 +6,37 @@ import { WaveDivider } from '@/components/craft/WaveDivider'
 import { BodyWaterStory } from '@/components/home/BodyWaterStory'
 import { DailyGuidelines } from '@/components/home/DailyGuidelines'
 import { HomeConverter } from '@/components/home/HomeConverter'
+import { HomeSourcesFaq } from '@/components/home/HomeSourcesFaq'
 import { HydrationBalance } from '@/components/home/HydrationBalance'
 import { MeasurementWall } from '@/components/home/MeasurementWall'
 import { WaterFactors } from '@/components/home/WaterFactors'
 import { YourDayInWater } from '@/components/home/YourDayInWater'
+import JsonLd from '@/components/StructuredData/JsonLd'
 import WebsiteJsonLd from '@/components/StructuredData/WebsiteJsonLd'
 
 import type { Metadata } from 'next'
 
+const homeTitle =
+  'Water Intake Calculator: How Much Water Should You Drink a Day? | Water a Day'
+const homeDescription =
+  'Free water intake calculator. Estimate how much water you should drink a day by weight, height, age, sex and activity, in litres, cups and ounces.'
+const homeUrl = siteConfig.url.origin
+
 export const metadata: Metadata = {
-  title: siteConfig.title,
+  title: { absolute: homeTitle },
+  description: homeDescription,
+  alternates: {
+    canonical: `${homeUrl}/`,
+  },
+  openGraph: {
+    title: homeTitle,
+    description: homeDescription,
+    url: `${homeUrl}/`,
+  },
+  twitter: {
+    title: homeTitle,
+    description: homeDescription,
+  },
 }
 
 const guides = [
@@ -41,10 +62,34 @@ export default async function Home() {
     <>
       <WebsiteJsonLd
         company={siteConfig.siteName}
-        url={process.env.NEXT_PUBLIC_BASE_URL!}
+        url={`${homeUrl}/`}
       />
+      <JsonLd id="webapp-jsonld">
+        {{
+          '@context': 'https://schema.org',
+          '@type': 'WebApplication',
+          name: 'Water Intake Calculator',
+          url: `${homeUrl}/`,
+          description: homeDescription,
+          applicationCategory: 'HealthApplication',
+          operatingSystem: 'Any',
+          isAccessibleForFree: true,
+          offers: {
+            '@type': 'Offer',
+            price: '0',
+            priceCurrency: 'USD',
+          },
+          publisher: {
+            '@type': 'Organization',
+            name: siteConfig.siteName,
+            url: `${homeUrl}/`,
+          },
+        }}
+      </JsonLd>
 
       <DailyWaterHero />
+      <HomeSourcesFaq />
+      <WaveDivider fillClassName="fill-ice dark:fill-paper-2" />
 
       <YourDayInWater />
       <WaveDivider fillClassName="fill-band" />
