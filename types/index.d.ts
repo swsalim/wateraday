@@ -84,6 +84,8 @@ export type ConversionMetricsConfig = Metric[]
 export type Metric = {
   name: string
   slug: string
+  plural: string
+  symbol: string
   abbreviations?: string
   description?: string
 }

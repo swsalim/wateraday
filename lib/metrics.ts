@@ -78,22 +78,13 @@ export function generateConversionData(startingSlug: string): {
 export function generateConversionRange(
   originalSlug: string,
   targetSlug: string
-): { from: string; to: string }[] {
-  const result: { from: string; to: string }[] = []
+): { count: number; toValue: string }[] {
+  const result: { count: number; toValue: string }[] = []
 
   for (let i = 1; i <= 50; i++) {
     const convertedValue = convertValue(i, originalSlug, targetSlug)
     if (convertedValue !== null) {
-      const originalName =
-        ConversionMetrics.find((metric) => metric.slug === originalSlug)
-          ?.name || originalSlug
-      const targetName =
-        ConversionMetrics.find((metric) => metric.slug === targetSlug)?.name ||
-        targetSlug
-      result.push({
-        from: `${i} ${originalName}`,
-        to: `${convertedValue} ${targetName}`,
-      })
+      result.push({ count: i, toValue: convertedValue })
     }
   }
 

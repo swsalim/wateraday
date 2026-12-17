@@ -1,4 +1,7 @@
 import Link from 'next/link'
+import { ArrowsLeftRight, Stack } from '@phosphor-icons/react/ssr'
+
+import { Mark } from '@/components/Mark'
 
 import { ConversionMetrics } from '@/config/metrics'
 import { getMetricFromSlug } from '@/lib/metrics'
@@ -167,18 +170,18 @@ export function Footer() {
   const rest = footerLinks.slice(8)
 
   return (
-    <footer aria-labelledby="footer-heading">
-      <h2 id="footer-heading" className="sr-only">
-        Footer
-      </h2>
+    <footer aria-label="Footer">
 
       {/* Popular conversions - deep water band */}
       <div className="bg-band text-band-ink">
         <div className="mx-auto max-w-350 px-4 py-14 md:px-8 md:py-20">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <h3 className="font-heading text-[clamp(1.75rem,4vw,2.75rem)] font-bold tracking-tight text-foam">
-              Popular volume conversions
-            </h3>
+            <div>
+              <Mark icon={ArrowsLeftRight} size={32} className="mb-3 text-aqua" />
+              <h3 className="font-heading text-[clamp(1.75rem,4vw,2.75rem)] font-bold tracking-tight text-foam">
+                Popular volume conversions
+              </h3>
+            </div>
             <Link
               href="/volume-converter"
               className="text-base font-semibold text-aqua underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
@@ -248,6 +251,7 @@ export function Footer() {
       {/* Other projects - ice / surface band */}
       <div className="border-t border-rule bg-ice dark:bg-paper-2">
         <div className="mx-auto max-w-[1400px] px-4 py-12 md:px-8 md:py-16">
+          <Mark icon={Stack} size={32} className="mb-3" />
           <h3 className="font-heading text-2xl font-bold tracking-tight text-ink md:text-3xl">
             Other projects
           </h3>

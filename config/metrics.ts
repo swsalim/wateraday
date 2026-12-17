@@ -3,6 +3,8 @@ import { ConversionMetricsConfig } from '@/types'
 export const ConversionMetrics: ConversionMetricsConfig = [
   {
     name: 'US liquid gallon',
+    plural: 'US liquid gallons',
+    symbol: 'gal',
     slug: 'us-liquid-gallon',
     abbreviations: 'gal, US gal',
     description:
@@ -10,6 +12,8 @@ export const ConversionMetrics: ConversionMetricsConfig = [
   },
   {
     name: 'US liquid quart',
+    plural: 'US liquid quarts',
+    symbol: 'qt',
     slug: 'us-liquid-quart',
     abbreviations: 'qt',
     description:
@@ -17,6 +21,8 @@ export const ConversionMetrics: ConversionMetricsConfig = [
   },
   {
     name: 'US liquid pint',
+    plural: 'US liquid pints',
+    symbol: 'pt',
     slug: 'us-liquid-pint',
     abbreviations: 'p, pt',
     description: `
@@ -27,6 +33,8 @@ export const ConversionMetrics: ConversionMetricsConfig = [
   },
   {
     name: 'US legal cup',
+    plural: 'US legal cups',
+    symbol: 'cup',
     slug: 'us-legal-cup',
     abbreviations: 'cup',
     description:
@@ -34,6 +42,8 @@ export const ConversionMetrics: ConversionMetricsConfig = [
   },
   {
     name: 'US fluid ounce',
+    plural: 'US fluid ounces',
+    symbol: 'fl oz',
     slug: 'us-fluid-ounce',
     abbreviations: 'fl oz, oz fl',
     description:
@@ -41,6 +51,8 @@ export const ConversionMetrics: ConversionMetricsConfig = [
   },
   {
     name: 'US tablespoon',
+    plural: 'US tablespoons',
+    symbol: 'tbsp',
     slug: 'us-tablespoon',
     abbreviations: 'tbsp',
     description:
@@ -48,89 +60,115 @@ export const ConversionMetrics: ConversionMetricsConfig = [
   },
   {
     name: 'US teaspoon',
+    plural: 'US teaspoons',
+    symbol: 'tsp',
     slug: 'us-teaspoon',
     abbreviations: 'tsp',
     description:
       '<p>A U.S. teaspoon is a unit of volume equal to 1/3<sup>rd</sup> of a tablespoon or 1/48<sup>th</sup> of a U.S. cup.</p>',
   },
   {
-    name: 'Cubic meter',
+    name: 'cubic meter',
+    plural: 'cubic meters',
+    symbol: 'm³',
     slug: 'cubic-meter',
     abbreviations: 'm<sup>3</sup>, m^3',
     description: `<p>A cubic meter, or cubic metre, is a unit of volume. It is the size of a cube that is 1 meter on a side. It is equal to exactly 1,000 liters.</p>`,
   },
   {
-    name: 'Liter',
+    name: 'liter',
+    plural: 'liters',
+    symbol: 'L',
     slug: 'liter',
     abbreviations: 'L',
     description:
       '<p>A liter, or litre, is a unit of volume in the metric system. A liter is defined as the volume of a cube that is 10 centimeters on a side. There are about 3.785 liters in a U.S. gallon.</p>',
   },
   {
-    name: 'Milliliter',
+    name: 'milliliter',
+    plural: 'milliliters',
+    symbol: 'mL',
     slug: 'milliliter',
     abbreviations: 'mL',
     description:
       '<p>A milliliter is a unit of volume equal to 1/1000<sup>th</sup> of a liter. It is the same as a cubic centimeter.</p>',
   },
   {
-    name: 'Imperial gallon',
+    name: 'imperial gallon',
+    plural: 'imperial gallons',
+    symbol: 'imp gal',
     slug: 'imperial-gallon',
     abbreviations: 'imp gal',
     description:
-      '<p>An Imperial gallon is a unit of volume sometimes used in the British commonwealth. It is exactly 4.54609 liters and is about 20% larger than a U.S. gallon.x</p>',
+      '<p>An Imperial gallon is a unit of volume sometimes used in the British commonwealth. It is exactly 4.54609 liters and is about 20% larger than a U.S. gallon.</p>',
   },
   {
-    name: 'Imperial quart',
+    name: 'imperial quart',
+    plural: 'imperial quarts',
+    symbol: 'imp qt',
     slug: 'imperial-quart',
     abbreviations: 'imp qt',
     description:
       '<p>An Imperial quart is equal to 40 Imperial fluid ounces, 1/4<sup>th</sup> of an Imperial gallon, or 2 Imperial pints. It should not be confused with the U.S. quart, which is about 20% smaller.</p>',
   },
   {
-    name: 'Imperial pint',
+    name: 'imperial pint',
+    plural: 'imperial pints',
+    symbol: 'imp pt',
     slug: 'imperial-pint',
     abbreviations: 'imp pt',
     description:
       '<p>An Imperial pint is 20 Imperial fluid ounces or 1/8th of an Imperial gallon. It is about 20% larger than a U.S. pint.</p>',
   },
   {
-    name: 'Imperial cup',
+    name: 'imperial cup',
+    plural: 'imperial cups',
+    symbol: 'imp cup',
     slug: 'imperial-cup',
     abbreviations: 'imp cup',
     description:
       '<p>An Imperial cup is a unit of volume equal to 1/16th of an Imperial gallon, or about 284 milliliters.</p>',
   },
   {
-    name: 'Imperial fluid ounce',
+    name: 'imperial fluid ounce',
+    plural: 'imperial fluid ounces',
+    symbol: 'imp fl oz',
     slug: 'imperial-fluid-ounce',
     abbreviations: 'imp fl oz, imp oz fl',
     description:
       '<p>An Imperial fluid ounce is 1/160<sup>th</sup> of an Imperial gallon. It is not the same as a fluid ounce of the U.S. system.</p>',
   },
   {
-    name: 'Imperial tablespoon',
+    name: 'imperial tablespoon',
+    plural: 'imperial tablespoons',
+    symbol: 'imp tbsp',
     slug: 'imperial-tablespoon',
     abbreviations: 'imp tbsp',
     description:
       '<p>An Imperial tablespoon is a unit of volume equal to 1/16<sup>th</sup> of an Imperial cup. There are about 2.4 teaspoons in an Imperial tablespoon.</p>',
   },
   {
-    name: 'Imperial teaspoon',
+    name: 'imperial teaspoon',
+    plural: 'imperial teaspoons',
+    symbol: 'imp tsp',
     slug: 'imperial-teaspoon',
     abbreviations: 'imp tsp',
     description:
       '<p>An Imperial teaspoon is a unit of volume equal to 1/3<sup>rd</sup> of an Imperial tablespoon or 1/48<sup>th</sup> of an Imperial cup.</p>',
   },
   {
-    name: 'Cubic foot',
+    name: 'cubic foot',
+    plural: 'cubic feet',
+    symbol: 'cu ft',
     slug: 'cubic-foot',
     abbreviations: 'cu ft, ft<sup>3</sup>, ft^3',
     description:
       '<p>A cubic foot is a unit of volume. It is the size of a cube that is 1 foot on a side. It is about 7.5 gallons or about 28.3 liters.</p>',
   },
   {
-    name: 'Cubic inch',
+    name: 'cubic inch',
+    plural: 'cubic inches',
+    symbol: 'cu in',
     slug: 'cubic-inch',
     abbreviations: 'cu in, in<sup>3</sup>, in^3',
     description:

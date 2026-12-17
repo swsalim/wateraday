@@ -5,11 +5,19 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { AnimatePresence, motion } from 'framer-motion'
 
+import { ArrowsLeftRight, BookOpen, Drop } from '@phosphor-icons/react/ssr'
+
 import { MainNavItem } from 'types'
 import { siteConfig } from '@/config/site'
 import { cn } from '@/lib/utils'
 import Logo from '@/components/Logo'
 import { ThemeToggle } from '@/components/ThemeToggle'
+
+const navIcons: Record<string, typeof Drop> = {
+  '/#calculator': Drop,
+  '/dehydration': BookOpen,
+  '/volume-converter': ArrowsLeftRight,
+}
 
 interface MainNavProps {
   items?: MainNavItem[]
@@ -56,7 +64,9 @@ export function MainNav({ items }: MainNavProps) {
       <div className="flex items-center gap-1 sm:gap-2">
         {items?.length ? (
           <div className="flex flex-row gap-0.5 sm:gap-1">
-            {items.map((item, index) => (
+            {items.map((item, index) => {
+              const NavIcon = navIcons[item.href]
+              return (
               <Link
                 key={item.href}
                 href={item.disabled ? '#' : item.href}
@@ -69,6 +79,14 @@ export function MainNav({ items }: MainNavProps) {
                 onMouseEnter={() => setHoveredIndex(index)}
                 onMouseLeave={() => setHoveredIndex(null)}
               >
+                {NavIcon ? (
+                  <NavIcon
+                    size={18}
+                    weight="duotone"
+                    aria-hidden
+                    className="mr-1.5 inline align-[-0.2em] text-ocean dark:text-aqua"
+                  />
+                ) : null}
                 <AnimatePresence>
                   {hoveredIndex === index && (
                     <motion.span
@@ -82,7 +100,8 @@ export function MainNav({ items }: MainNavProps) {
                 </AnimatePresence>
                 <span className="relative z-10">{item.title}</span>
               </Link>
-            ))}
+              )
+            })}
           </div>
         ) : null}
         <ThemeToggle />

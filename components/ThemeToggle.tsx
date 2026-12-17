@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { Moon, Sun, Monitor } from 'lucide-react'
+import { Desktop, Moon, Sun } from '@phosphor-icons/react/ssr'
 import { cn } from '@/lib/utils'
 
 type ThemeMode = 'system' | 'light' | 'dark'
@@ -51,7 +51,7 @@ export function ThemeToggle({ className }: { className?: string }) {
 
   const label =
     mode === 'system' ? 'System theme' : mode === 'light' ? 'Light theme' : 'Dark theme'
-  const Icon = mode === 'dark' ? Moon : mode === 'light' ? Sun : Monitor
+  const Icon = mode === 'dark' ? Moon : mode === 'light' ? Sun : Desktop
 
   return (
     <button
@@ -65,7 +65,7 @@ export function ThemeToggle({ className }: { className?: string }) {
         className
       )}
     >
-      <Icon className="size-4" aria-hidden="true" />
+      <Icon size={18} weight="duotone" aria-hidden="true" />
     </button>
   )
 }

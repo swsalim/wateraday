@@ -1,4 +1,14 @@
 import Link from 'next/link'
+import {
+  ArrowsLeftRight,
+  Baby,
+  BookOpen,
+  DropHalf,
+  Heart,
+  Scales,
+} from '@phosphor-icons/react/ssr'
+
+import { Mark } from '@/components/Mark'
 
 import { siteConfig } from '@/config/site'
 import { DailyWaterHero } from '@/components/DailyWaterHero'
@@ -39,21 +49,47 @@ export const metadata: Metadata = {
   },
 }
 
-const guides = [
+const guides: {
+  href: string
+  title: string
+  body: string
+  icon: typeof BookOpen
+}[] = [
+  {
+    href: '/water-intake-guidelines',
+    title: 'Health guidelines',
+    body: 'What the National Academies and Mayo Clinic say about daily water, in litres, cups and ounces.',
+    icon: BookOpen,
+  },
+  {
+    href: '/water-intake-by-weight',
+    title: 'Intake by weight',
+    body: 'The half-your-body-weight rule, what it leaves out, and when to use the calculator instead.',
+    icon: Scales,
+  },
+  {
+    href: '/water-intake-for-kids',
+    title: 'Water for children',
+    body: 'Adequate intakes by age for children and teens. The adult calculator does not apply here.',
+    icon: Baby,
+  },
+  {
+    href: '/water-intake-pregnancy',
+    title: 'Pregnancy and breastfeeding',
+    body: 'How total water needs change in pregnancy and while breastfeeding, and when to ask a clinician.',
+    icon: Heart,
+  },
   {
     href: '/dehydration',
     title: 'Dehydration signs',
-    body: 'Recognize thirst, urine color, fatigue, and when to seek care.',
+    body: 'Thirst, urine colour, fatigue, how to rehydrate, and when to get medical help.',
+    icon: DropHalf,
   },
   {
     href: '/volume-converter',
     title: 'Volume converter',
-    body: 'Convert liters, cups, ounces, gallons, and more with formulas and tables.',
-  },
-  {
-    href: '/#calculator',
-    title: 'Daily intake calculator',
-    body: 'Estimate your day from weight, height, age, and activity.',
+    body: 'Convert litres, cups, ounces and gallons when a guideline is in a unit you do not use.',
+    icon: ArrowsLeftRight,
   },
 ]
 
@@ -116,7 +152,7 @@ export default async function Home() {
       <section className="bg-band text-band-ink">
         <div className="mx-auto max-w-[1400px] px-4 py-16 md:px-8 md:py-24">
           <h2 className="font-heading text-[clamp(2rem,5vw,3.25rem)] font-bold tracking-tight text-foam">
-            Keep learning
+            Water intake guides
           </h2>
           <ul className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-10">
             {guides.map((g) => (
@@ -125,6 +161,7 @@ export default async function Home() {
                   href={g.href}
                   className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
                 >
+                  <Mark icon={g.icon} className="mb-3 text-aqua" />
                   <h3 className="font-heading text-xl font-bold text-foam group-hover:text-aqua">
                     {g.title}
                   </h3>

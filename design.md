@@ -54,6 +54,10 @@ Depth rhythm: bright hero → deep band sections → ice education → deep foot
 Primitives: `water-level` (fill height) · `ripple` (press) · `number-swap` (opacity+y) · scroll storytelling (Phase 4)
 Respect `prefers-reduced-motion`. No perpetual float spam. No em-dashes in UI copy.
 
+## Icons
+
+Phosphor, weight `duotone`, color ocean (aqua on deep bands and in dark mode). One mark per section opener or page masthead. Carets and checks in controls stay `bold` at 16px so they stay crisp. No emoji in chrome.
+
 ## CTA
 
 Primary: Water Blue fill, foam text, radius 4px (sharp-soft, not pill)

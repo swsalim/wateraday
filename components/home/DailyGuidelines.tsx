@@ -1,5 +1,9 @@
 import Link from 'next/link'
+import { Table } from '@phosphor-icons/react/ssr'
 
+import { Mark } from '@/components/Mark'
+
+import { NATIONAL_ACADEMIES_WATER_URL } from '@/components/home/HomeSourcesFaq'
 import { cn } from '@/lib/utils'
 
 const adults = [
@@ -18,11 +22,12 @@ const adults = [
 ]
 
 const ageGroups = [
-  { name: '1-3 years', liters: '1.3-2.1', ounces: '44-72' },
-  { name: '4-8 years', liters: '1.7-2.4', ounces: '57-81' },
-  { name: '9-13 years', liters: '2.4-3.3', ounces: '81-112' },
-  { name: '14-18 years (boys)', liters: '3.3-3.7', ounces: '112-125' },
-  { name: '14-18 years (girls)', liters: '2.3-2.7', ounces: '78-91' },
+  { name: '1–3 years', liters: '1.3', ounces: '44' },
+  { name: '4–8 years', liters: '1.7', ounces: '57' },
+  { name: '9–13 years, boys', liters: '2.4', ounces: '81' },
+  { name: '9–13 years, girls', liters: '2.1', ounces: '71' },
+  { name: '14–18 years, boys', liters: '3.3', ounces: '112' },
+  { name: '14–18 years, girls', liters: '2.3', ounces: '78' },
 ]
 
 /**
@@ -60,8 +65,9 @@ export function TableWaterIntake({ className }: { className?: string }) {
           By age
         </h3>
         <p className="mt-2 max-w-[55ch] text-base text-ink-2">
-          Ranges reflect growing bodies. Values still include moisture from food
-          and other drinks.
+          Each figure is one adequate intake for total water, not a range and
+          not a drinking-water target. It includes moisture from food and other
+          drinks.
         </p>
 
         <table className="mt-6 w-full min-w-0 text-left">
@@ -126,11 +132,12 @@ export function DailyGuidelines() {
     >
       <div className="mx-auto max-w-[1400px] px-4 py-16 md:px-8 md:py-24">
         <div className="max-w-2xl">
+          <Mark icon={Table} size={36} className="mb-4" />
           <h2
             id="daily-guidelines-heading"
             className="font-heading text-[clamp(2rem,5vw,3.25rem)] font-bold tracking-tight text-ink"
           >
-            How much water should you drink in a day?
+            Daily water intake by age and sex
           </h2>
           <p className="mt-4 text-base leading-relaxed text-ink-2 md:text-lg">
             The National Academies of Sciences, Engineering, and Medicine
@@ -157,10 +164,26 @@ export function DailyGuidelines() {
           <TableWaterIntake className="mt-4" />
         </div>
 
-        <p className="mt-10 max-w-[60ch] text-base leading-relaxed text-ink-3">
-          Source framing: general adequate intake guidelines. Individual needs
-          vary. Seek clinical advice when you have kidney disease, heart
-          conditions, or other fluid restrictions.
+        <p className="mt-10 max-w-[65ch] text-base leading-relaxed text-ink-3">
+          Figures are adequate intakes for total water from the{' '}
+          <a
+            href={NATIONAL_ACADEMIES_WATER_URL}
+            className="font-semibold text-accent underline underline-offset-4"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            National Academies
+          </a>
+          . They are not a personal prescription. Talk with a clinician if you
+          have kidney disease, a heart condition, or another reason to limit
+          fluids. Children are covered in more detail on the{' '}
+          <Link
+            href="/water-intake-for-kids"
+            className="font-semibold text-accent underline underline-offset-4"
+          >
+            water for kids
+          </Link>{' '}
+          page.
         </p>
       </div>
     </section>

@@ -1,4 +1,7 @@
 import Link from 'next/link'
+import { BookOpen, Question } from '@phosphor-icons/react/ssr'
+
+import { Mark } from '@/components/Mark'
 
 export const MAYO_WATER_URL =
   'https://www.mayoclinic.org/healthy-lifestyle/nutrition-and-healthy-eating/in-depth/water/art-20044256'
@@ -77,6 +80,7 @@ export function HomeSourcesFaq() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Sources */}
           <div className="min-w-0 lg:col-span-5">
+            <Mark icon={BookOpen} size={36} className="mb-4" />
             <h2
               id="sources-heading"
               className="font-heading text-[clamp(1.75rem,4vw,2.75rem)] font-bold tracking-tight text-ink"
@@ -126,6 +130,7 @@ export function HomeSourcesFaq() {
 
           {/* FAQ */}
           <div className="min-w-0 lg:col-span-7">
+            <Mark icon={Question} size={36} className="mb-4" />
             <h2
               id="faq-heading"
               className="font-heading text-[clamp(1.75rem,4vw,2.75rem)] font-bold tracking-tight text-ink"

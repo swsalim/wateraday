@@ -1,5 +1,6 @@
 /* Hallmark · genre: editorial · macrostructure: Workbench · design-system: design.md · designed-as-app */
 import Link from 'next/link'
+import { ArrowsLeftRight } from '@phosphor-icons/react/ssr'
 import { notFound } from 'next/navigation'
 import { Metric } from '@/types'
 import Balancer from 'react-wrap-balancer'
@@ -30,6 +31,15 @@ import { TableConversionRange } from '@/components/TableConversionRange'
 import { VolumeConverterSimpleForm } from '@/components/VolumeConverterSimpleForm'
 import { Wrapper } from '@/components/Wrapper'
 
+function sentenceUnit(name: string) {
+  return name.charAt(0).toUpperCase() + name.slice(1)
+}
+
+function articleFor(name: string) {
+  if (/^(us|cubic)/i.test(name)) return 'a'
+  return /^[aeiou]/i.test(name) ? 'an' : 'a'
+}
+
 export const dynamicParams = false
 
 export async function generateMetadata({
@@ -45,17 +55,20 @@ export async function generateMetadata({
     notFound()
   }
 
-  const originalMetricName = originalMetric?.name
-  const targetMetricName = targetMetric?.name
+  const originalMetricName = originalMetric.name
+  const targetMetricName = targetMetric.name
 
+  const factor = parseFloat(getConversionFactor(from, to).toFixed(4))
+  const fromTitle = sentenceUnit(originalMetricName)
+  const toTitle = sentenceUnit(targetMetricName)
   const config = {
-    title: `Convert ${originalMetricName} to ${targetMetricName} in Seconds`,
-    description: `Convert ${originalMetricName} to ${targetMetricName} with the volume conversion calculator, and learn the ${originalMetricName} to ${targetMetricName} formula.`,
+    title: `${fromTitle} to ${toTitle} Converter (${originalMetric.symbol} to ${targetMetric.symbol}) | Water a Day`,
+    description: `Convert ${originalMetric.plural} to ${targetMetric.plural}. 1 ${originalMetric.name} = ${factor} ${targetMetric.plural}. Formula, worked example and a conversion table.`,
     url: absoluteUrl(`/volume/${from}/${to}`),
   }
 
   return {
-    title: `${config.title}`,
+    title: { absolute: config.title },
     description: config.description,
     openGraph: {
       title: config.title,
@@ -148,8 +161,9 @@ export default async function LiterConversion({
             <WaterDrop3D size={28} animated={false} />
           </div>
           <PageHeader
-            title={`Convert ${originalMetricName} to ${targetMetricName}`}
-            intro={`Easily convert volume from ${originalMetricName} to ${targetMetricName} in seconds`}
+            icon={ArrowsLeftRight}
+            title={`${sentenceUnit(originalMetricName)} to ${sentenceUnit(targetMetricName)}`}
+            intro={`Convert ${originalMetric.plural} to ${targetMetric.plural}. 1 ${originalMetricName} equals ${convertValue(1, from, to)} ${targetMetric.plural}.`}
             className="text-left"
           />
           <div className="mt-10 w-full min-w-0">
@@ -160,8 +174,9 @@ export default async function LiterConversion({
               <div className="grid min-w-0 gap-4 lg:col-span-2">
                 <Card>
                   <CardHeader>
-                    <CardTitle className="capitalize">
-                      How Many {targetMetricName} Are in a {originalMetricName}?
+                    <CardTitle>
+                      How many {targetMetric.plural} are in {articleFor(originalMetricName)}{' '}
+                      {originalMetricName}?
                     </CardTitle>
                     <CardDescription>
                       Multiply the volume by {convertValue(1, from, to)}
@@ -176,8 +191,8 @@ export default async function LiterConversion({
                 </Card>
                 <Card>
                   <CardHeader>
-                    <CardTitle className="capitalize">
-                      What is a {originalMetricName}?
+                    <CardTitle>
+                      What is {articleFor(originalMetricName)} {originalMetricName}?
                     </CardTitle>
                     {originalMetricAbbreviations && (
                       <CardDescription>
@@ -206,8 +221,8 @@ export default async function LiterConversion({
                 </Card>
                 <Card>
                   <CardHeader>
-                    <CardTitle className="capitalize">
-                      What is a {targetMetricName}?
+                    <CardTitle>
+                      What is {articleFor(targetMetricName)} {targetMetricName}?
                     </CardTitle>
                     {targetMetricAbbreviations && (
                       <CardDescription>
@@ -244,7 +259,7 @@ export default async function LiterConversion({
           <Container>
             <Prose className="mx-auto max-w-3xl">
               <Balancer as="h2" className="mt-0">
-                How to convert {originalMetricName} to {targetMetricName}
+                How to convert {originalMetric.plural} to {targetMetric.plural}
               </Balancer>
 
               <p>
@@ -255,36 +270,36 @@ export default async function LiterConversion({
               </p>
 
               <p>
-                To convert {originalMetricName} to {targetMetricName}, multiply
-                the {originalMetricName} value by{' '}
+                To convert {originalMetric.plural} to {targetMetric.plural},
+                multiply the {originalMetricName} value by{' '}
                 {parseFloat(getConversionFactor(from, to).toFixed(4))}.
               </p>
 
               <div>
-                <h3>Conversion Formula</h3>
+                <h3>Formula</h3>
                 <div className="border border-rule bg-paper-2 px-6 py-8 md:px-12">
                   <code className="bg-transparent text-ink">
-                    {targetMetricName}s = {originalMetricName}s ×{' '}
+                    {targetMetric.plural} = {originalMetric.plural} ×{' '}
                     {parseFloat(getConversionFactor(from, to).toFixed(4))}
                   </code>
                 </div>
               </div>
 
               <div>
-                <h3>Example Calculation</h3>
+                <h3>Example</h3>
                 <p>
-                  Let&apos;s convert 5 {originalMetricName}s to{' '}
-                  {targetMetricName}s: 5 ×{' '}
+                  Let&apos;s convert 5 {originalMetric.plural} to{' '}
+                  {targetMetric.plural}: 5 ×{' '}
                   {parseFloat(getConversionFactor(from, to).toFixed(4))} ={' '}
-                  {convertValue(5, from, to)} {targetMetricName}s
+                  {convertValue(5, from, to)} {targetMetric.plural}
                 </p>
               </div>
 
-              <h3>Related</h3>
+              <h2>Related conversions</h2>
               <ul>
                 <li>
                   <Link href={`/volume/${to}/${from}`}>
-                    Convert {targetMetricName} to {originalMetricName}
+                    {sentenceUnit(targetMetricName)} to {sentenceUnit(originalMetricName)}
                   </Link>
                 </li>
                 <li>
@@ -301,13 +316,11 @@ export default async function LiterConversion({
         </Wrapper>
         <Wrapper className="border-t border-rule bg-band">
           <Container>
-            <Prose theme="dark">
-              <h2 className="mb-8 mt-0">
-                {originalMetricName} to {targetMetricName} Conversion Table
+            <Prose theme="dark" className="mx-auto max-w-3xl">
+              <h2 className="mb-6 mt-0">
+                {sentenceUnit(originalMetricName)} to {sentenceUnit(targetMetricName)} conversion table
               </h2>
-              <div className="mx-auto mt-6 max-w-2xl min-w-0 overflow-x-auto">
-                <TableConversionRange originalSlug={from} targetSlug={to} />
-              </div>
+              <TableConversionRange originalSlug={from} targetSlug={to} />
             </Prose>
           </Container>
         </Wrapper>

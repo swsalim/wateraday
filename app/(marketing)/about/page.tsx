@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { User } from '@phosphor-icons/react/ssr'
 
 import { siteConfig } from '@/config/site'
 import { absoluteUrl } from '@/lib/utils'
@@ -12,14 +13,14 @@ import { Prose } from '@/components/Prose'
 import { Wrapper } from '@/components/Wrapper'
 
 const config = {
-  title: 'About Water a Day',
+  title: 'About Water a Day: Who Runs It and How the Calculator Works',
   description:
     'Who runs Water a Day, how the water intake calculator estimates your daily intake, the sources behind the guidance, and how to get in touch.',
   url: absoluteUrl('/about'),
 }
 
 export const metadata: Metadata = {
-  title: { absolute: `${config.title} | ${siteConfig.siteName}` },
+  title: { absolute: config.title },
   description: config.description,
   alternates: {
     canonical: config.url,
@@ -48,6 +49,7 @@ export default function AboutPage() {
     <>
       <div className="mx-auto max-w-3xl px-6 py-12 md:px-8 md:py-16">
         <PageHeader
+          icon={User}
           title="About Water a Day"
           intro="A free water intake calculator, and a plain explanation of how it works."
           className="text-left"
@@ -96,10 +98,11 @@ export default function AboutPage() {
             Cups are US cups of about 237 ml.
           </p>
           <p>
-            This is a simple rule of thumb that links energy needs to fluid,
-            not a clinical measurement. Your result updates as you change the
-            inputs, and nothing you enter is saved or sent anywhere by the
-            calculator.
+            Water a Day uses its own rule of thumb here: one millilitre of
+            water for each calorie of that estimate. The National Academies and
+            Mayo Clinic do not publish this formula, and it is not a clinical
+            measurement. Your result updates as you change the inputs, and
+            nothing you enter is saved or sent anywhere by the calculator.
           </p>
 
           <h2>Sources</h2>
@@ -137,6 +140,21 @@ export default function AboutPage() {
             advice. If you have a health condition that affects how much fluid
             you should drink, talk to your healthcare professional.
           </p>
+
+          <h2>How we review and update content</h2>
+          <p>
+            Yuyu writes and updates the pages. Numbers come from public sources
+            he can link: the National Academies, Mayo Clinic, and, where a page
+            says so, the NHS, CDC, EFSA or a peer-reviewed paper. A page does
+            not claim a figure those sources do not state.
+          </p>
+          <p>
+            If a number is wrong, the correction is made on the page and the
+            &quot;Last reviewed&quot; date is updated. This is a personal
+            project, not a medical organisation. Yuyu is not a clinician, and
+            these pages are not a review by one.
+          </p>
+          <p>Last reviewed 17 December 2026.</p>
 
           <h2>Contact</h2>
           <p>

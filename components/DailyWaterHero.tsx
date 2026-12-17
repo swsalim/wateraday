@@ -3,7 +3,10 @@
 import { useEffect, useMemo, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 
+import { Drop } from '@phosphor-icons/react/ssr'
+
 import { cn } from '@/lib/utils'
+import { Mark } from '@/components/Mark'
 import {
   calculateWaterIntakeMl,
   formatVolume,
@@ -90,6 +93,7 @@ export function DailyWaterHero() {
       <div className="mx-auto grid min-h-[100dvh] max-w-[1400px] grid-cols-1 items-center gap-10 px-4 pb-16 pt-8 md:gap-12 md:px-8 md:pb-20 md:pt-10 lg:grid-cols-12 lg:gap-8 lg:pt-6">
         {/* Copy */}
         <div className="min-w-0 lg:col-span-5">
+          <Mark icon={Drop} size={40} className="mb-4" />
           <h1 className="font-heading text-[clamp(2.25rem,5vw,3.75rem)] font-bold leading-[1.02] tracking-[-0.03em] text-ink [overflow-wrap:anywhere]">
             Water Intake Calculator:{' '}
             <span className="text-ocean">

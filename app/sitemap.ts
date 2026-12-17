@@ -11,6 +11,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/dehydration',
     '/volume-converter',
     '/about',
+    '/water-intake-guidelines',
+    '/water-intake-by-weight',
+    '/water-intake-for-kids',
+    '/water-intake-pregnancy',
   ].map((path) => ({
     url: `${baseUrl}${path || '/'}`,
     lastModified: new Date(),

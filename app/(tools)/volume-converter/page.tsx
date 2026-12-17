@@ -1,6 +1,7 @@
 /* Hallmark · genre: editorial · macrostructure: Workbench · design-system: design.md · designed-as-app */
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { ArrowsLeftRight } from '@phosphor-icons/react/ssr'
 
 import { siteConfig } from '@/config/site'
 import { absoluteUrl } from '@/lib/utils'
@@ -23,14 +24,15 @@ import { VolumeConverterForm } from '@/components/VolumeConverterForm'
 import { Wrapper } from '@/components/Wrapper'
 
 const config = {
-  title: 'Liquid Volume Converter',
+  title:
+    'Liquid Volume Converter: Litres, Cups, Ounces and Gallons | Water a Day',
   description:
-    'Convert between barrels, cubic feet, gallons, liters, pints, tablespoons and other metric and imperial liquid volume units',
+    'Convert litres, millilitres, cups, fluid ounces, gallons, quarts, pints, tablespoons and teaspoons. US and imperial units, with formulas and tables.',
   url: absoluteUrl('/volume-converter'),
 }
 
 export const metadata: Metadata = {
-  title: config.title,
+  title: { absolute: config.title },
   description: config.description,
   alternates: {
     canonical: config.url,
@@ -89,8 +91,9 @@ export default async function Home() {
             <WaterDrop3D size={28} animated={false} />
           </div>
           <PageHeader
-            title="Convert Water Volume"
-            intro="Easily convert between various units of volumes in seconds"
+            icon={ArrowsLeftRight}
+            title="Liquid volume converter"
+            intro="Convert litres, cups, fluid ounces and gallons. US and imperial units stay labelled, so a gallon is never the wrong gallon."
             className="text-left"
           />
           <div className="mt-10 w-full min-w-0">
@@ -154,24 +157,42 @@ export default async function Home() {
       <Wrapper>
         <Container>
           <Prose>
-            <h2>What is Volume?</h2>
+            <h2>Common conversions</h2>
             <p>
-              Volume is the amount of space consumed by a three-dimensional
-              object, liquid, or gas. Volume is often measured using cubic units
-              of length, such as the cubic inch, or specially named units such
-              as the gallon.
+              These are the pairs people use when a water guideline is written
+              in a different unit.
             </p>
-            <h3>Fluid Volume</h3>
+            <ul>
+              <li>
+                <Link href="/volume/liter/us-fluid-ounce">Liters to US fluid ounces</Link>
+              </li>
+              <li>
+                <Link href="/volume/us-fluid-ounce/liter">US fluid ounces to liters</Link>
+              </li>
+              <li>
+                <Link href="/volume/liter/us-legal-cup">Liters to US cups</Link>
+              </li>
+              <li>
+                <Link href="/volume/milliliter/us-legal-cup">Milliliters to US cups</Link>
+              </li>
+              <li>
+                <Link href="/volume/liter/us-liquid-gallon">Liters to US gallons</Link>
+              </li>
+              <li>
+                <Link href="/volume/milliliter/liter">Milliliters to liters</Link>
+              </li>
+            </ul>
+            <h2>US vs imperial units</h2>
             <p>
-              Fluid volume is the amount of three-dimensional space consumed by
-              a fluid substance. Fluid volume measurements are commonly used in
-              construction, cooking & baking, science, and math.
+              A US gallon is about 3.785 litres. An imperial gallon is 4.54609
+              litres, about 20% larger. A US fluid ounce is 29.5735 millilitres.
+              An imperial fluid ounce is 28.4131 millilitres. A US cup on this
+              site is the US legal cup, about 236 millilitres, not an imperial
+              cup.
             </p>
             <p>
-              US customary volume measures include fluid ounces, cups, pints,
-              quarts, and gallons. Internationally, fluid volume is measured
-              using liters, milliliters, imperial gallons, imperial quarts, and
-              imperial pints.
+              The converter names the system in the unit itself. If a recipe or
+              a guideline does not say which gallon it means, do not guess.
             </p>
           </Prose>
         </Container>
@@ -179,25 +200,7 @@ export default async function Home() {
       <Wrapper className="border-t border-rule">
         <Container>
           <Prose>
-            <h2>How to Calculate Volume </h2>
-            <p>
-              The volume of a regular shaped object can be calculated by
-              measuring the sides of the object and applying a mathematical
-              formula. If you&apos;re trying to calculate volume, check out our
-              volume calculator to calculate several shapes. Finding the volume
-              enclosed in an irregular shape can be more difficult. One method
-              for finding the volume of an irregular shape is to use a technique
-              called displacement. Using displacement, an object is placed in a
-              container of liquid and the amount of liquid displaced is
-              measured, this is the volume of the object.
-            </p>
-          </Prose>
-        </Container>
-      </Wrapper>
-      <Wrapper className="border-t border-rule">
-        <Container>
-          <Prose>
-            <h2>How to Convert Units of Volume</h2>
+            <h2>How to convert units of volume</h2>
             <p>
               There are two steps to convert a unit of volume to a different
               unit. First, you&apos;ll need to find the conversion ratio, which
@@ -221,7 +224,7 @@ export default async function Home() {
       <Wrapper className="border-t border-rule">
         <Container>
           <Prose>
-            <h2 id="conversion-table">Volume Conversion Table</h2>
+            <h2 id="conversion-table">Volume conversion table</h2>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
               <TableConversion slug="us-liquid-gallon" />
               <TableConversion slug="us-liquid-quart" />

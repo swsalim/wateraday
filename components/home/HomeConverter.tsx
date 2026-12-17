@@ -2,7 +2,10 @@
 
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
+import { ArrowsLeftRight } from '@phosphor-icons/react/ssr'
 import { motion, useReducedMotion } from 'framer-motion'
+
+import { Mark } from '@/components/Mark'
 
 import { ConversionMetrics } from '@/config/metrics'
 import { convertValue, getMetricFromSlug } from '@/lib/metrics'
@@ -86,6 +89,7 @@ export function HomeConverter() {
       <div className="mx-auto max-w-[1400px] px-4 py-16 md:px-8 md:py-24">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
+            <Mark icon={ArrowsLeftRight} size={36} className="mb-4" />
             <h2
               id="converter-heading"
               className="font-heading text-[clamp(2rem,5vw,3.25rem)] font-bold tracking-tight text-ink"

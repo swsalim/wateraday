@@ -1,3 +1,7 @@
+import { SlidersHorizontal } from '@phosphor-icons/react/ssr'
+
+import { Mark } from '@/components/Mark'
+
 /**
  * Factors affecting water need - each factor gets a distinct composition.
  * No identical card grid.
@@ -9,6 +13,7 @@ export function WaterFactors() {
       aria-labelledby="factors-heading"
     >
       <div className="mx-auto max-w-[1400px] px-4 py-16 md:px-8 md:py-24">
+        <Mark icon={SlidersHorizontal} size={36} className="mb-4" />
         <h2
           id="factors-heading"
           className="max-w-2xl font-heading text-[clamp(2rem,5vw,3.25rem)] font-bold tracking-tight text-ink"

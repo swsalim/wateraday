@@ -2,6 +2,9 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { Ruler } from '@phosphor-icons/react/ssr'
+
+import { Mark } from '@/components/Mark'
 
 import { ConversionMetrics } from '@/config/metrics'
 import { convertValue, getMetricFromSlug } from '@/lib/metrics'
@@ -37,6 +40,7 @@ export function MeasurementWall() {
       aria-labelledby="measure-wall-heading"
     >
       <div className="mx-auto max-w-[1400px] px-4 py-16 md:px-8 md:py-24">
+        <Mark icon={Ruler} size={36} className="mb-4" />
         <h2
           id="measure-wall-heading"
           className="font-heading text-[clamp(2rem,5vw,3.25rem)] font-bold tracking-tight text-ink"

@@ -227,23 +227,23 @@ const config = {
           h2: {
             fontFamily: theme('fontFamily.heading'),
             fontWeight: theme('fontWeight.bold'),
-            lineHeight: theme('lineHeight.9'),
-            fontSize: theme('fontSize.4xl')[0],
+            lineHeight: theme('lineHeight.tight'),
+            fontSize: theme('fontSize.2xl')[0],
             marginTop: theme('spacing.8'),
-            marginBottom: theme('spacing.6'),
+            marginBottom: theme('spacing.4'),
 
             '@media (min-width: 768px)': {
               lineHeight: theme('lineHeight.snug'),
-              fontSize: theme('fontSize.5xl')[0],
+              fontSize: theme('fontSize.3xl')[0],
               marginTop: theme('spacing.12'),
-              marginBottom: theme('spacing.8'),
+              marginBottom: theme('spacing.6'),
             },
           },
           h3: {
             fontFamily: theme('fontFamily.heading'),
             fontWeight: theme('fontWeight.semibold'),
-            fontSize: theme('fontSize.2xl')[0],
-            lineHeight: theme('lineHeight.8'),
+            fontSize: theme('fontSize.xl')[0],
+            lineHeight: theme('lineHeight.snug'),
             marginTop: theme('spacing.6'),
             marginBottom: theme('spacing.4'),
 

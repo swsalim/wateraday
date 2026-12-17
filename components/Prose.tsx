@@ -3,7 +3,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 
 const proseVariants = cva(
-  'prose max-w-none font-sans text-base prose-p:text-base prose-li:text-base prose-headings:font-heading prose-headings:tracking-tight prose-h1:font-bold prose-h2:font-bold prose-h2:capitalize prose-a:text-accent',
+  'prose max-w-none font-sans text-base prose-p:text-base prose-li:text-base prose-headings:font-heading prose-headings:tracking-tight prose-h1:font-bold prose-h2:font-bold prose-a:text-accent',
   {
     variants: {
       theme: {

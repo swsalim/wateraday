@@ -1,6 +1,9 @@
 'use client'
 
 import { useRef } from 'react'
+import { Clock } from '@phosphor-icons/react/ssr'
+
+import { Mark } from '@/components/Mark'
 import {
   motion,
   useReducedMotion,
@@ -40,6 +43,7 @@ export function YourDayInWater() {
     >
       <div className="mx-auto max-w-[1400px] px-4 py-16 md:px-8 md:py-24">
         <div className="max-w-xl">
+          <Mark icon={Clock} size={36} className="mb-4" />
           <h2
             id="day-in-water-heading"
             className="font-heading text-[clamp(2rem,5vw,3.5rem)] font-bold tracking-tight text-ink"
