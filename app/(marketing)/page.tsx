@@ -6,6 +6,7 @@ import {
   DropHalf,
   Heart,
   Scales,
+  Warning,
 } from '@phosphor-icons/react/ssr'
 
 import { Mark } from '@/components/Mark'
@@ -63,9 +64,15 @@ const guides: {
   },
   {
     href: '/water-intake-by-weight',
-    title: 'Intake by weight',
-    body: 'The half-your-body-weight rule, what it leaves out, and when to use the calculator instead.',
+    title: 'Ounces, cups and weight',
+    body: 'How many ounces, cups and liters a day, then the half-your-weight rule and its limits.',
     icon: Scales,
+  },
+  {
+    href: '/drinking-too-much-water',
+    title: 'Too much water',
+    body: 'How much water is too much in a day, the signs of drinking past thirst, and when to get help.',
+    icon: Warning,
   },
   {
     href: '/water-intake-for-kids',

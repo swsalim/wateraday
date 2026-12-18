@@ -21,6 +21,8 @@ const zones = [
     label: 'Too much',
     cue: 'Clear urine, bloating, rare risk',
     body: 'Overdrinking can dilute sodium (hyponatremia). Listen to thirst, especially during long endurance efforts with heavy sweat loss.',
+    href: '/drinking-too-much-water',
+    link: 'How much is too much',
   },
 ] as const
 
@@ -64,6 +66,15 @@ export function HydrationBalance() {
                   className="mt-4 inline-flex items-center gap-1.5 font-semibold text-ocean underline-offset-4 hover:underline"
                 >
                   Dehydration signs
+                  <ArrowRight weight="bold" size={16} aria-hidden />
+                </Link>
+              ) : null}
+              {zone.key === 'high' ? (
+                <Link
+                  href={zone.href}
+                  className="mt-4 inline-flex items-center gap-1.5 font-semibold text-ocean underline-offset-4 hover:underline"
+                >
+                  {zone.link}
                   <ArrowRight weight="bold" size={16} aria-hidden />
                 </Link>
               ) : null}

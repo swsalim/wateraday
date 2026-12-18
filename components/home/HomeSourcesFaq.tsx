@@ -41,6 +41,11 @@ export const homeFaqs: Faq[] = [
       'Not for everyone. Mayo Clinic calls the eight-glasses-a-day advice easy to remember and a good goal, but says some people may need less fluid and others may need more.',
   },
   {
+    question: 'How much water should I drink with creatine?',
+    answer:
+      'The International Society of Sports Nutrition position stand on creatine (Kreider and colleagues, 2017) does not set an extra drinking target. It reports that creatine loading holds about 0.5 to 1.0 litre of water in the short term, in line with the small weight gain people see, and that studies have not shown creatine raises the risk of dehydration or cramp. Keep using thirst and your usual daily total. Do not add a fixed number of ounces on top.',
+  },
+  {
     question: 'Is the calculator result a medical recommendation?',
     answer:
       'No. It is a general estimate for adults, and individual needs vary. If you have kidney disease, a heart condition or another reason to limit or increase fluids, follow the advice of your healthcare professional.',

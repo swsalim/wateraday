@@ -12,9 +12,10 @@ import WebsiteJsonLd from '@/components/StructuredData/WebsiteJsonLd'
 import { Wrapper } from '@/components/Wrapper'
 
 const config = {
-  title: 'Dehydration: Signs, Causes and How to Rehydrate | Water a Day',
+  title:
+    'Dehydration Symptoms: Signs, Causes and How to Get Rid of It | Water a Day',
   description:
-    'Learn the signs of dehydration in adults, who is most at risk, how to rehydrate safely and when to get medical help. Sources cited.',
+    'Learn the symptoms and signs of dehydration in adults, who is most at risk, how to get rid of dehydration and rehydrate safely, and when to get medical help. Sources cited.',
   url: absoluteUrl('/dehydration'),
 }
 
@@ -65,7 +66,7 @@ export default async function Home() {
       <Wrapper className="max-w-5xl px-4 sm:px-8">
         <PageHeader
           icon={DropHalf}
-          title="Dehydration: signs, causes and how to rehydrate"
+          title="Dehydration symptoms: signs, causes and how to get rid of it"
           className="max-w-none text-left"
         />
         <Prose className="mt-8 max-w-none md:mt-10">
@@ -73,7 +74,13 @@ export default async function Home() {
           <p>
             Dehydration occurs when the body loses more fluid than it takes in.
             It happens when you don&#39;t replace lost fluids by drinking enough
-            water. Get a personal target from the{' '}
+            water. The symptoms people notice first are thirst, a dry mouth,
+            darker urine and fatigue. Drinking far past thirst is a different
+            problem, covered in{' '}
+            <Link href="/drinking-too-much-water">
+              how much water is too much in a day
+            </Link>
+            . Get a personal target from the{' '}
             <Link href="/#calculator">water intake calculator</Link>, switch
             units in the <Link href="/volume-converter">volume converter</Link>,
             or read <Link href="/about">how the estimate is calculated</Link>.

@@ -9,10 +9,12 @@ import { PageHeader } from '@/components/PageHeader'
 import { Prose } from '@/components/Prose'
 import { Wrapper } from '@/components/Wrapper'
 
+const linkProps = { target: '_blank', rel: 'noopener noreferrer' } as const
+
 const title =
-  'Water Intake by Weight: How Much to Drink in Litres, Ounces and Cups | Water a Day'
+  'How Many Ounces of Water a Day Should You Drink? By Weight | Water a Day'
 const description =
-  'See how much water people of different body weights typically aim for, in kg and lb, with the common rules of thumb explained and their limits.'
+  'How many ounces, cups and liters of water to drink a day, with a table by body weight in kg and lb, and the common rules of thumb explained with their limits.'
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -43,12 +45,12 @@ export default function WaterIntakeByWeightPage() {
           <span aria-hidden> › </span>
           Guides
           <span aria-hidden> › </span>
-          By weight
+          Ounces a day
         </p>
         <PageHeader
           icon={Scales}
-          title="Water intake by weight"
-          intro="Weight is the input people remember. It is one input, not the whole answer."
+          title="How many ounces of water a day should you drink?"
+          intro="Health guidelines answer in total water, not in a glass count that fits every body. Weight comes after that."
           className="text-left"
         />
       </div>
@@ -58,8 +60,44 @@ export default function WaterIntakeByWeightPage() {
             A personal estimate that also uses height, age, sex and activity
             is on the{' '}
             <Link href="/#calculator">water intake calculator</Link>. The
-            table below is a different thing: a common rule of thumb, labelled
-            as one.
+            table further down is a different thing: a common rule of thumb,
+            labelled as one.
+          </p>
+
+          <h2>How many ounces of water a day</h2>
+          <p>
+            For adults, the{' '}
+            <a href={NATIONAL_ACADEMIES_WATER_URL} {...linkProps}>
+              National Academies
+            </a>{' '}
+            adequate intake for total water is about 125 US fluid ounces a day
+            for men and about 91 US fluid ounces a day for women. Mayo Clinic
+            states the same span as about 15.5 cups (3.7 litres) and 11.5 cups
+            (2.7 litres), from all sources. That is not 125 ounces of plain
+            water on top of meals. Food and other drinks are already inside
+            the total.
+          </p>
+
+          <h2>How many cups of water a day</h2>
+          <p>
+            The same adequate intakes are about 15.5 US cups a day for men and
+            about 11.5 US cups a day for women. A US legal cup is about 237
+            millilitres, so those cups are a way of reading the litre figures,
+            not a second target. Eight cups is a memory aid. It is below the
+            men&apos;s adequate intake and close to the lower end of what many
+            women already get once food is counted. It is not a personal
+            prescription.
+          </p>
+
+          <h2>How many liters of water a day</h2>
+          <p>
+            In litres the adequate intakes are 3.7 L a day for men and 2.7 L a
+            day for women, total water. The split between food and drinks, and
+            the figures for children and pregnancy, are on the{' '}
+            <Link href="/water-intake-guidelines">guidelines page</Link>. If a
+            bottle label is in millilitres,{' '}
+            <Link href="/volume/liter/milliliter">liters to milliliters</Link>{' '}
+            keeps the arithmetic honest.
           </p>
 
           <h2>Water intake by weight table (kg and lb)</h2>
@@ -149,7 +187,11 @@ export default function WaterIntakeByWeightPage() {
             <li>
               It has no upper caution. More weight always means more ounces,
               even when that climbs past what a person with heart or kidney
-              disease should drink.
+              disease should drink. There is a separate question of{' '}
+              <Link href="/drinking-too-much-water">
+                how much water is too much in a day
+              </Link>
+              .
             </li>
           </ul>
 

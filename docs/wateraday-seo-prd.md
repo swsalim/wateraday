@@ -1,7 +1,8 @@
 # wateraday.com: SEO requirements document (PRD)
 
 - Owner: Head of SEO. Written 17 Dec 2026, SGT.
-- Status: draft, waiting on Yuyu's decisions. Nothing in this document has been built, deployed, submitted or sent.
+- Status: draft, waiting on Yuyu's remaining decisions (section 12). Nothing in this document has been built, deployed, submitted or sent.
+- Updated 18 Dec 2026, SGT: Yuyu approved the seven keyword changes from the DataForSEO volume pull (17 Dec 2026). See section 13 and the change log at the end.
 - Builds on: the 17 Dec diagnosis (box file `/workspace/wateraday/diagnosis-2026-12-17.md`).
 - Copy rule for every suggestion below: natural wording, and never "official", "best" or "top-rated". No doorway or town-swap pages. No IndexNow.
 
@@ -27,12 +28,14 @@ How to read this document:
 1. **Deploy the committed fixes.** This needs Yuyu's yes. Then confirm them live, resubmit the sitemap in Search Console, and request indexing of the homepage.
 2. **Finish the trust layer.** That means contact, privacy and terms pages, the /about title, a cited method, and a homepage "By age" table checked against the source.
 3. **Clean up the technical loose ends.** Schema types and dates, one robots source, real sitemap `lastmod` values, the not-found canonical, and the mobile hero height.
-4. **Build four genuinely useful guides** around intents that autocomplete confirms people search for:
-   - health guidelines, including the Mayo Clinic variant
-   - water intake by weight, in oz and cups
-   - water for kids
-   - water in pregnancy and breastfeeding
-5. **Decide what happens to the 342 `/volume` pages** once the new homepage has 8–12 weeks of data. My recommendation is to keep a curated set and noindex the rest.
+4. **Build five guides**, in this order (approved 18 Dec 2026, based on US search volume, §13):
+   1. how many ounces of water a day, by weight (135,000 a month)
+   2. how much water is too much in a day (12,100), moved up from Phase 3
+   3. recommended daily water intake (3,600). Mayo Clinic is a cited trust source here, not the target.
+   4. pregnancy and breastfeeding (1,600 and 1,300)
+   5. water for kids (Google Ads returned no data)
+   - Caveat: the site is DR 13, so page 1 for the 135,000-a-month head terms will take time. Expect the long-tail sections to bring traffic first (estimate).
+5. **Decide what happens to the 342 `/volume` pages** once the new homepage has 8–12 weeks of data. My recommendation is to keep a curated set and noindex the rest. At that review, also keep indexed the everyday pairs with large US search volume, even if they have no impressions yet (§9).
 
 ---
 
@@ -123,15 +126,19 @@ How to read this document:
 Evidence codes:
 - **GSC**: wateraday Search Console, all data to 15 Dec 2026.
 - **AC**: Google autocomplete (`suggestqueries`, hl=en, gl=us), pulled 17 Dec 2026.
-- There are no search volumes. Every keyword choice below is a judgement based on intent and evidence, not volume. See section 13 for an optional paid volume pull.
+- **VOL**: DataForSEO `keywords_data/google_ads/search_volume/live`, Google Ads, United States (2840), English, pulled 17 Dec 2026 (§13). Volumes are 12-month average monthly US searches. "Recent" means the average of Sep–Nov 2026.
+- Google Ads gives one shared volume to close variants, so don't add variants together.
+- "No data" means Google Ads returned nothing. It does not mean zero searches.
+- The keyword choices below were updated on 18 Dec 2026 with these volumes (approved by Yuyu).
+- Caveat: volumes are US searches, while only 71 of wateraday's impressions in the last 90 days came from the US. The site is DR 13, so the head terms are long-term targets, and the long-tail sections should bring traffic first (estimate).
 
 ### 3.1 Existing pages
 
 | Page | Primary keyword | Secondary keywords | Evidence |
 |---|---|---|---|
-| `/` | water intake calculator | how much water should I drink a day; how much water should I drink; water intake calculator by age and weight; mayo clinic water intake calculator; daily water intake calculator; how to calculate how much water I should drink | GSC: "how much water should i drink" 892 impressions, pos 4.27; "…a day" 355, pos 4.14; "how to calculate how much water i should drink a day" 1 impression, pos 2. AC: "water intake calculator" offers "by age", "by weight", "by weight and height", "by age and weight", "kg litre", "pregnancy"; "mayo clinic water intake" offers "mayo clinic water intake calculator"; "how much water should i drink a day mayo clinic" offers "how much water to drink a day calculator mayo clinic" |
+| `/` | water intake calculator (VOL 33,100; recent 8,433), alongside "how much water should you drink a day" (110,000; recent 126,667). Keep the current title, which covers both | how much water should I drink a day; how much water should I drink (22,200); how much water to drink a day (33,100); daily water intake calculator (27,100, shared with "daily water intake chart"); how to calculate how much water I should drink (1,300); how much water should i drink with creatine (5,400, as an FAQ); recommended water intake by age (880); how much water should i drink a day in litres (880). Mayo Clinic mentions stay as a trust signal only (§3.4). Dropped as a target: water intake calculator by age and weight (30) | GSC: "how much water should i drink" 892 impressions, pos 4.27; "…a day" 355, pos 4.14; "how to calculate how much water i should drink a day" 1 impression, pos 2. AC: "water intake calculator" offers "by age", "by weight", "by weight and height", "by age and weight", "kg litre", "pregnancy"; "mayo clinic water intake" offers "mayo clinic water intake calculator"; "how much water should i drink a day mayo clinic" offers "how much water to drink a day calculator mayo clinic" |
 | `/about` | (brand / trust page, no target keyword) | how the water intake calculator works | Trust page |
-| `/dehydration` | signs of dehydration | how to get rid of dehydration; dehydration symptoms in adults; how to rehydrate | GSC: "how to get rid of dehydration" 87 impressions, pos 2.43. AC: "signs of dehydration" offers "in adults", "in elderly", "in women" |
+| `/dehydration` | **dehydration symptoms** (VOL 135,000; recent 126,667) | signs of dehydration (74,000); signs of dehydration in adults (9,900); how to rehydrate (3,600); dehydration symptoms in adults (1,000); how to get rid of dehydration (480; keep as an H2, since the page is at about pos 2.4 for it) | GSC: "how to get rid of dehydration" 87 impressions, pos 2.43. AC: "signs of dehydration" offers "in adults", "in elderly", "in women" |
 | `/volume-converter` | liquid volume converter | liters to gallons; cups to ml; ml to liters; ounces to liters | GSC: /volume-converter 136 impressions, pos 3.26. GSC queries: "ml in a gallon", "teaspoon to ml", "cup in liter" |
 | `/volume/[from]/[to]` (each pair) | "{from} to {to}" (for example "liters to gallons") | "how many {to} in a {from}", "{from} to {to} formula" | GSC: 62 pair URLs with impressions (Appendix A) |
 
@@ -140,26 +147,39 @@ Each page has a distinct intent, and none is a template swap.
 
 | Proposed route | Primary keyword | Secondary keywords | Evidence (AC, 17 Dec) | Phase |
 |---|---|---|---|---|
-| `/water-intake-guidelines` | recommended daily water intake | mayo clinic water intake recommendation; mayo clinic daily water intake; how many ounces of water should you drink a day mayo clinic; how much water should I drink a day according to health guidelines | AC: "mayo clinic water intake" offers "recommendation", "guide", "daily water intake"; GSC: "recommended daily water intake" 2 impressions, pos 5 | 2 |
-| `/water-intake-by-weight` | water intake calculator by weight | how much water should I drink based on my weight; how much water should I drink a day in oz; half your body weight in ounces of water; water intake by weight in kg / lb | AC: "water intake calculator by weight" offers "by body weight", "by weight and height", "daily … by weight"; "how much water should i drink a day in oz" offers "by weight", "calculator", "per weight"; "half your body weight in ounces of water" offers "calculator" | 2 |
-| `/water-intake-for-kids` | how much water should a child drink a day | water intake for kids; water intake chart for kids; how much water should a 5 year old drink; how many cups of water should a kid drink | AC: "water intake for kids" offers "per day", "chart for kids", "calculator for kids"; "how much water should a child drink" offers "a day", "in ml", "toddler"; "how much water should a 5 year old drink" offers "in litres", "in ml" | 2 |
-| `/water-intake-pregnancy` | how much water should I drink while pregnant | water intake pregnancy calculator; water intake during pregnancy in litres; how much water should I drink while breastfeeding | AC: "water intake pregnancy" offers "calculator", "in litres", "third trimester"; "how much water should i drink while pregnant" offers "calculator", "first/second/3rd trimester"; "how much water should i drink breastfeeding" offers "calculator", "oz" | 2 |
-| `/water-intake-exercise-heat` (speculative) | how much water should I drink when exercising | how much water in hot weather; water intake calculator for athletes | AC: "how much water should i drink when exercising" offers "during/before/after exercise"; "how much water should i drink in hot weather" offers several variants | 3 |
-| `/drinking-too-much-water` (speculative) | can you drink too much water | how much water is too much in a day | AC: "can you drink too much water" offers "in a day", "and die", "at once" | 3 |
-| `/water-intake-older-adults` (speculative) | how much water should an elderly person drink a day | older adults hydration | AC offers several variants | 3 |
+| `/water-intake-guidelines` | recommended daily water intake (VOL 3,600; recent 4,133) | daily water intake guidelines (40); daily water intake chart (shares 27,100 with "daily water intake calculator"). Mayo Clinic is cited as a source, not a target (§3.4). Dropped as targets: mayo clinic water intake recommendation, mayo clinic daily water intake, how many ounces of water a day mayo clinic (all no data) | AC: "mayo clinic water intake" offers "recommendation", "guide", "daily water intake"; GSC: "recommended daily water intake" 2 impressions, pos 5; VOL | 2 (3rd) |
+| `/water-intake-by-weight` | **how many ounces of water a day should I drink** (VOL 135,000; recent 146,667) | how many ounces of water a day (18,100); how many cups of water a day should i drink (12,100; recent 18,833); how many liters of water a day should you drink (9,900); how much water should i drink a day in oz (6,600); water intake by weight (880); how much water should I drink based on my weight (390); water intake calculator by weight (320); half your body weight in ounces of water (140); water intake by weight in kg / lb. Dropped as targets: water intake calculator by weight and height (30), half your body weight in ounces of water calculator (10), water intake calculator by body weight (no data) | AC: "water intake calculator by weight" offers "by body weight", "by weight and height", "daily … by weight"; "how much water should i drink a day in oz" offers "by weight", "calculator", "per weight"; "half your body weight in ounces of water" offers "calculator"; VOL | 2 (1st) |
+| `/water-intake-for-kids` | how much water should a child drink a day (VOL: no data for any kids keyword) | water intake for kids; water intake chart for kids; how much water should a 5 year old drink; how many cups of water should a kid drink | AC: "water intake for kids" offers "per day", "chart for kids", "calculator for kids"; "how much water should a child drink" offers "a day", "in ml", "toddler"; "how much water should a 5 year old drink" offers "in litres", "in ml" | 2 (5th) |
+| `/water-intake-pregnancy` | how much water should I drink while pregnant (VOL 1,600; recent 1,600) | how much water should I drink while breastfeeding (1,300); water intake pregnancy (390); water intake during pregnancy in litres (50). Dropped as targets: water intake pregnancy calculator (10), pregnancy water intake calculator (20) | AC: "water intake pregnancy" offers "calculator", "in litres", "third trimester"; "how much water should i drink while pregnant" offers "calculator", "first/second/3rd trimester"; "how much water should i drink breastfeeding" offers "calculator", "oz"; VOL | 2 (4th) |
+| `/water-intake-exercise-heat` (speculative) | how much water should an athlete drink a day (VOL 390) | how much water should I drink when exercising (70); how much water should i drink during exercise (70). Dropped as targets: how much water should i drink in hot weather (10), water intake calculator for athletes (10) | AC: "how much water should i drink when exercising" offers "during/before/after exercise"; "how much water should i drink in hot weather" offers several variants | 3 |
+| `/drinking-too-much-water` | **how much water is too much in a day** (VOL 12,100; recent 9,900) | can you drink too much water (8,100); can you drink too much water and die (4,400); can you drink too much water in a day (1,000) | AC: "can you drink too much water" offers "in a day", "and die", "at once"; VOL | 2 (2nd, moved up from Phase 3) |
+| `/water-intake-older-adults` (speculative) | how much water should an elderly person drink a day (VOL 110) | how much water should an elderly person drink (170); signs of dehydration in elderly (480), which could instead be a section on /dehydration. Dropped as a target: how much water should an older person drink a day (10) | AC offers several variants | 3 |
 
 ### 3.3 Variants and where they belong
 Each variant gets one owning page, so pages don't compete with each other.
 
 | Variant | Owning page | Notes |
 |---|---|---|
-| "mayo clinic water intake calculator" | `/` | Calculator intent. The homepage already has the Mayo FAQ and a cited source. Never imply Mayo Clinic made or endorses the tool. |
-| "mayo clinic water intake recommendation / guide" | `/water-intake-guidelines` | Information intent. Compare the National Academies, Mayo Clinic and others, each cited. |
+| "mayo clinic water intake calculator" | `/` | Calculator intent. The homepage already has the Mayo FAQ and a cited source. Never imply Mayo Clinic made or endorses the tool. Trust signal only: VOL averages 8,100, but almost all of it came from a Jun–Aug 2026 spike, and it has been 10–20 a month since Sep (§3.4). |
+| "mayo clinic water intake recommendation / guide" | `/water-intake-guidelines` | Information intent. Compare the National Academies, Mayo Clinic and others, each cited. These Mayo variants returned no data (VOL), so they are mentions, not targets. |
 | "by weight", "half your body weight in ounces", "in oz / cups" | `/water-intake-by-weight` | Add a by-weight table in kg, lb, L, oz and cups. Explain the rules of thumb and their limits. |
+| "how many ounces of water a day", "how many cups of water a day", "how many liters of water a day", and their "should i drink" forms | `/water-intake-by-weight` | Added 18 Dec. These are the page's main demand (135,000 for "how many ounces of water a day should i drink"). Answer them with amounts in oz, cups and liters, then the by-weight table. |
 | "by age" | `/` for adults; `/water-intake-for-kids` for under 18 | The calculator only covers ages 18–100 (verified on /about). |
 | "for kids", "5 year old", "toddler" | `/water-intake-for-kids` | No calculator reuse: the adult formula must not be applied to children. |
 | "pregnancy", "breastfeeding" | `/water-intake-pregnancy` | Values must come from cited sources. No adult-calculator adjustment unless a source supports one. |
-| "how to get rid of dehydration" | `/dehydration` | Already at position 2.43, so make the page answer this directly. |
+| "how to get rid of dehydration" | `/dehydration` | Already at position 2.43, so make the page answer this directly, as an H2. |
+| "dehydration symptoms", "signs of dehydration" | `/dehydration` | Added 18 Dec. "dehydration symptoms" (135,000) is the page's primary keyword. |
+
+### 3.4 Mayo Clinic terms: trust signal only (approved 18 Dec 2026)
+- VOL: "mayo clinic water intake calculator" averages 8,100 a month, but almost all of that came from Jun–Aug 2026 (18,100–40,500). It was 10–20 a month from Sep to Nov 2026.
+- Other Mayo variants are small or have no data: "mayo clinic water intake" 50, "how much water should i drink a day mayo clinic" 10, "mayo clinic water consumption" 10. "mayo clinic water intake recommendation", "mayo clinic daily water intake" and "mayo clinic water intake guide" returned no data.
+- Requirement: keep the Mayo Clinic FAQ and citation on the homepage, and cite Mayo Clinic in the guidelines guide, as trust signals. Don't target Mayo variants, don't put "Mayo Clinic" in a title, and never imply Mayo Clinic made or endorses the tool.
+
+### 3.5 Terms dropped as targets (approved 18 Dec 2026)
+Dropped as keyword targets only. They can still appear naturally in copy.
+- 30 a month or less (VOL): "water intake calculator by age and weight" (30), "water intake by age" (30), "water intake calculator by weight and height" (30), "pregnancy water intake calculator" (20), "water intake pregnancy calculator" (10), "half your body weight in ounces of water calculator" (10), "daily water intake chart by age" (10), "water intake calculator for athletes" (10), "how much water should i drink in hot weather" (10), "how much water should an older person drink a day" (10).
+- No data (VOL): "mayo clinic water intake recommendation", "mayo clinic daily water intake", "mayo clinic water intake guide", "water intake calculator by body weight", "calculator for daily water intake", "water intake by age and gender", "how much water should i drink breastfeeding a day".
+- Kids keywords also returned no data, but they are not dropped: the kids guide stays, last in the Phase 2 order.
 
 ---
 
@@ -179,6 +199,7 @@ Each variant gets one owning page, so pages don't compete with each other.
   - "Convert water volumes"
   - "Everyday measures"
   - "Keep learning" → retitle to "Water intake guides"
+- **FAQ** (under "Water intake questions", approved 18 Dec 2026): add "How much water should I drink with creatine?" (VOL 5,400; recent 4,733). Answer from a cited source, and add it to the FAQPage JSON-LD so the markup matches the visible FAQ. Optional: "How much water should I drink a day to lose weight?" (1,900).
 - **H3s:** keep the existing ones ("Body", "Movement", "Heat", "Environment", "Health and life stage", "Too little", "Too much", "By age", "Dehydration signs").
   - Add one H3 per new guide card under "Water intake guides".
 - **"Footer" as an H2:** a visually hidden "Footer" heading shows up as an H2 on every page (live, verified). Change it to an `aria-label` on `<footer>`, not a heading.
@@ -191,12 +212,13 @@ Each variant gets one owning page, so pages don't compete with each other.
   - Add "How we review and update content" (see section 7).
 
 ### 4.3 `/dehydration`
-- **Title:** "Dehydration: Signs, Causes and How to Rehydrate | Water a Day".
-- **Meta description:** "Learn the signs of dehydration in adults, who is most at risk, how to rehydrate safely and when to get medical help. Sources cited."
-- **H1:** "Dehydration: Signs, Causes and How to Rehydrate".
+- **Primary keyword:** "dehydration symptoms" (VOL 135,000), approved 18 Dec 2026.
+- **Title:** "Dehydration Symptoms: Signs, Causes and How to Get Rid of It | Water a Day".
+- **Meta description:** "Learn the symptoms and signs of dehydration in adults, who is most at risk, how to get rid of dehydration and rehydrate safely, and when to get medical help. Sources cited."
+- **H1:** "Dehydration symptoms: signs, causes and how to get rid of it".
 - **H2s:**
   - "What is dehydration?"
-  - "Signs of dehydration", with H3s "Thirst and dry mouth", "Dizziness and headaches", "Fatigue and overheating", "Dark urine and electrolyte imbalance"
+  - "Signs of dehydration" (keep; it also covers "dehydration symptoms"), with H3s "Thirst and dry mouth", "Dizziness and headaches", "Fatigue and overheating", "Dark urine and electrolyte imbalance"
   - "Who is at risk of dehydration?", with H3s "Older adults", "Children", "Athletes", "Certain health conditions"
   - "How to get rid of dehydration", which replaces "Treating Dehydration" and answers the GSC query directly
   - "Preventing dehydration"
@@ -226,7 +248,8 @@ Each variant gets one owning page, so pages don't compete with each other.
 ### 4.6 Proposed guides: title, meta, H1 and outline
 All of these must be written by a person (or a Content Writer, if CoS approves), checked against the cited sources, and dated.
 
-**`/water-intake-guidelines`**
+**`/water-intake-guidelines`** (Phase 2, 3rd)
+- Primary keyword: "recommended daily water intake" (VOL 3,600). Mayo Clinic is a cited source in "What Mayo Clinic says", not a target (§3.4).
 - Title: "Recommended Daily Water Intake: What Health Guidelines Say | Water a Day"
 - Meta: "How much water health bodies suggest each day, from the National Academies to Mayo Clinic, in litres, cups and ounces, and why your number may differ."
 - H1: "Recommended daily water intake: what the guidelines say"
@@ -239,11 +262,15 @@ All of these must be written by a person (or a Content Writer, if CoS approves),
   - "Use the calculator for a personal estimate"
   - "Sources"
 
-**`/water-intake-by-weight`**
-- Title: "Water Intake by Weight: How Much to Drink in Litres, Ounces and Cups | Water a Day"
-- Meta: "See how much water people of different body weights typically aim for, in kg and lb, with the common rules of thumb explained and their limits."
-- H1: "Water intake by weight"
+**`/water-intake-by-weight`** (Phase 2, 1st)
+- Primary keyword: "how many ounces of water a day should I drink" (VOL 135,000), approved 18 Dec 2026.
+- Title: "How Many Ounces of Water a Day Should You Drink? By Weight | Water a Day"
+- Meta: "How many ounces, cups and liters of water to drink a day, with a table by body weight in kg and lb, and the common rules of thumb explained with their limits."
+- H1: "How many ounces of water a day should you drink?"
 - H2s:
+  - "How many ounces of water a day"
+  - "How many cups of water a day"
+  - "How many liters of water a day"
   - "Water intake by weight table (kg and lb)"
   - "The 'half your body weight in ounces' rule: where it comes from and its limits"
   - "Why weight is only one factor"
@@ -251,7 +278,7 @@ All of these must be written by a person (or a Content Writer, if CoS approves),
   - "Sources"
 - Requirement: every rule of thumb must cite a source, or be clearly labelled as a common rule with no single authoritative source.
 
-**`/water-intake-for-kids`**
+**`/water-intake-for-kids`** (Phase 2, 5th)
 - Title: "How Much Water Should a Child Drink a Day? By Age | Water a Day"
 - Meta: "Daily water needs for children and teens by age, in litres, cups and ounces, based on National Academies adequate intakes, plus signs a child needs more."
 - H1: "How much water should a child drink a day?"
@@ -264,7 +291,7 @@ All of these must be written by a person (or a Content Writer, if CoS approves),
   - "Sources"
 - No calculator.
 
-**`/water-intake-pregnancy`**
+**`/water-intake-pregnancy`** (Phase 2, 4th)
 - Title: "Water Intake During Pregnancy and Breastfeeding | Water a Day"
 - Meta: "How much water health guidelines suggest during pregnancy and breastfeeding, in litres, cups and ounces, and when to talk to your doctor or midwife."
 - H1: "How much water should you drink while pregnant or breastfeeding?"
@@ -275,6 +302,14 @@ All of these must be written by a person (or a Content Writer, if CoS approves),
   - "Signs you may need more"
   - "When to talk to your doctor or midwife"
   - "Sources"
+
+**`/drinking-too-much-water`** (Phase 2, 2nd; moved up from Phase 3 on 18 Dec 2026)
+- Primary keyword: "how much water is too much in a day" (VOL 12,100). Secondary: "can you drink too much water" (8,100).
+- Title: "How Much Water Is Too Much in a Day? | Water a Day"
+- Meta: "How much water is too much in a day, the signs of drinking too much, who is at higher risk, and when to get medical help. Sources cited."
+- H1: "How much water is too much in a day?"
+- Outline to draft before writing: how much is too much (cited), signs of drinking too much, who is at higher risk, can you drink too much water, when to get medical help, Sources.
+- Every number must come from a linked primary source. Include the medical disclaimer.
 
 ### 4.7 Fact-checking before any publish
 
@@ -308,7 +343,7 @@ All of these must be written by a person (or a Content Writer, if CoS approves),
    - Each new guide links to `/#calculator` once in the intro and once in its "calculate your own estimate" section. Vary the anchors naturally: "water intake calculator", "calculate your daily water intake".
    - The homepage "Water intake guides" section links to every guide.
 2. **Cross-links between guides**
-   - guidelines ↔ by-weight ↔ kids ↔ pregnancy ↔ dehydration
+   - guidelines ↔ by-weight ↔ too much water ↔ kids ↔ pregnancy ↔ dehydration
    - Each guide links to 2–3 relevant siblings in the body, not in a sitewide block.
 3. **Footer**
    - Add About, Contact, Privacy and Terms.
@@ -411,6 +446,19 @@ All of these must be written by a person (or a Content Writer, if CoS approves),
 
 **B. Curated set (recommended)**
 - Keep indexed the pairs with impressions (62) plus water-relevant everyday pairs: litres, millilitres, US cups, US fl oz and US gallons, both directions. Estimate: 60–90 URLs.
+- **Added 18 Dec 2026 (approved by Yuyu):** don't noindex a pair only because it has no impressions if its conversion term has large US search volume and the units are everyday ones. Include these everyday high-volume pairs in the allowlist, both directions where the pair exists:
+  - US fluid ounce ↔ milliliter ("ounces to ml" / "ml to ounces": 301,000 a month, VOL)
+  - US liquid gallon ↔ US liquid quart ("gallons to quarts": 110,000)
+  - liter ↔ US fluid ounce ("ounces to liters" / "liters to ounces": 90,500)
+  - milliliter ↔ liter ("liters to ml": 74,000; "ml to liters": 27,100)
+  - US teaspoon ↔ milliliter ("how many ml in a teaspoon": 74,000; "tsp to ml": 49,500)
+  - US liquid gallon ↔ liter ("liters to gallons": 90,500; "gallons to liters": 49,500)
+  - liter ↔ US cup ("liters to cups": 27,100; "cups to liters": 22,200)
+  - US tablespoon ↔ milliliter ("tablespoons to ml": 27,100)
+  - US liquid quart ↔ liter ("quarts to liters": 18,100)
+- Some of these already have impressions (for example milliliter ↔ liter and teaspoon ↔ milliliter). Others have almost none: /volume/us-fluid-ounce/milliliter had 2 impressions all time, and /volume/us-liquid-gallon/us-liquid-quart had 5 (GSC).
+- Still noindex the obscure pairs, such as imperial tablespoon ↔ cubic inch. Estimate: the allowlist stays around 70–90 URLs.
+- Converters stay secondary to water intake. These SERPs belong to dedicated conversion sites (estimate), and the dilution concern above still stands.
 - Set the rest to `noindex, follow` and remove them from the sitemap. Keep them live, returning 200, for users.
 - Cut footer links to 8 pairs (§5).
 - Upside: a tighter site focus and a smaller crawl surface, with nothing deleted.
@@ -426,7 +474,7 @@ All of these must be written by a person (or a Content Writer, if CoS approves),
 
 ### Recommendation
 Option **B**, carried out in **Phase 3**, after the homepage fixes have had **8–12 weeks** live. That keeps the effect of the homepage change measurable on its own.
-- Re-pull page data at that point and keep any pair with ≥ 1 click or ≥ 20 impressions in the period.
+- Re-pull page data at that point and keep any pair with ≥ 1 click or ≥ 20 impressions in the period, plus the everyday high-volume pairs listed under option B (added 18 Dec 2026).
 - Judgement call: the 20-impression threshold is my choice, not a standard.
 - Needs Yuyu's yes.
 
@@ -531,22 +579,24 @@ Hacker opens PRs only. Nothing is merged or deployed without Yuyu's yes. Each br
   - Replace the age table values with figures checked line by line against the National Academies chapter (§4.7), and link the source under the table.
   - On /about, cite a source for the "1 ml per kcal" rule, or reword it as the site's own rule of thumb.
   - Remove `min-h-[100dvh]` from the hero grid.
+  - Add the FAQ "How much water should I drink with creatine?" to `components/home/HomeSourcesFaq.tsx` and to its FAQPage JSON-LD (§4.1, approved 18 Dec 2026).
 - Checks:
   - Each table row matches the cited source (reviewer: Head of SEO).
   - At 390 px width, the "Your daily estimate" number is visible without scrolling.
   - The calculator's server-rendered default is still non-zero.
+  - The creatine FAQ is visible and present in the FAQPage JSON-LD, and cites a source.
 
-**P1-6: /dehydration retarget**
+**P1-6: /dehydration retarget (primary keyword "dehydration symptoms", approved 18 Dec 2026)**
 - File: `app/(marketing)/dehydration/page.tsx`.
 - Changes: apply the title, meta description and headings in §4.3, add a "When to get medical help" section and a linked "Sources" list.
-- Checks: the new title and H1 appear in raw HTML; the H2 "How to get rid of dehydration" exists; at least 2 linked primary sources; the content is not shortened.
+- Checks: the new title and H1 (both starting "Dehydration symptoms") appear in raw HTML; the H2 "How to get rid of dehydration" exists; at least 2 linked primary sources; the content is not shortened.
 
 **P1-7: Volume template copy**
 - Files: `app/(tools)/volume/[from]/[to]/page.tsx`, `app/(tools)/volume-converter/page.tsx`, `config/metrics.ts` (add plural and symbol fields).
 - Changes: apply the §4.4 and §4.5 titles, descriptions and headings, plus the pluralisation and capitalisation fixes.
 - Checks: spot-check 5 pairs (L→US gal, ml→US cup, cubic-foot→L, US tbsp→ml, imperial pint→L) for correct plurals, symbols and factors.
 
-### Phase 2: strategic content (4 guides, about 1 PR each)
+### Phase 2: strategic content (5 guides, about 1 PR each)
 - Who writes: Yuyu, or Content Writer if CoS approves. Hacker only builds the pages.
 - Each guide needs:
   - the §4.6 outline
@@ -559,10 +609,13 @@ Hacker opens PRs only. Nothing is merged or deployed without Yuyu's yes. Each br
   - a card in the homepage "Water intake guides" section
 - Target: 900–1,800 words of useful content each (estimate). No padding.
 - Order:
-  1. `/water-intake-guidelines` (the Mayo variant)
-  2. `/water-intake-by-weight`
-  3. `/water-intake-for-kids`
-  4. `/water-intake-pregnancy`
+  Order updated 18 Dec 2026 by US search volume (approved by Yuyu):
+  1. `/water-intake-by-weight`: "how many ounces of water a day should I drink" (135,000). Pilot this one first.
+  2. `/drinking-too-much-water`: "how much water is too much in a day" (12,100). Moved up from Phase 3.
+  3. `/water-intake-guidelines`: "recommended daily water intake" (3,600). Mayo Clinic is a cited source only.
+  4. `/water-intake-pregnancy`: "how much water should I drink while pregnant" (1,600) and "…while breastfeeding" (1,300).
+  5. `/water-intake-for-kids`: "how much water should a child drink a day" (no data).
+  - Caveat: the site is DR 13, so the 135,000-a-month head terms are long-term targets. The long-tail sections should bring traffic first (estimate).
 - Checks per guide: returns 200 with a www self canonical; title, H1 and meta as §4.6; every number cites a source; no "official", "best" or "top-rated"; linked from the homepage and at least one sibling.
 
 ### Phase 3: after the 12-week checkpoint
@@ -570,13 +623,13 @@ Hacker opens PRs only. Nothing is merged or deployed without Yuyu's yes. Each br
 **P3-1: Volume pruning (if Yuyu approves option B)**
 - Files: `app/(tools)/volume/[from]/[to]/page.tsx` (`generateMetadata` → `robots: { index: false, follow: true }` for pairs not in an `INDEXED_PAIRS` allowlist), `app/sitemap.ts` (allowlist only), `components/Footer.tsx` (8 pairs), `app/(tools)/volume-converter/page.tsx` (list allowlisted pairs).
 - Checks:
-  - Allowlisted pairs are indexable.
+  - Allowlisted pairs, including the everyday high-volume pairs in §9 option B, are indexable.
   - Non-allowlisted pairs return 200 with `noindex, follow`.
   - The sitemap count equals the allowlist count plus the static pages.
   - /volume-converter HTML is under 300 KB (estimate target).
 
 **P3-2: Speculative guides**
-- Exercise and heat, too much water, older adults.
+- Exercise and heat, older adults. ("Too much water" moved to Phase 2 on 18 Dec 2026.)
 - Only if Phase 2 guides show impressions within 8 weeks.
 
 ---
@@ -590,28 +643,25 @@ Hacker opens PRs only. Nothing is merged or deployed without Yuyu's yes. Each br
    - Do any directories require the badge to stay sitewide?
 5. **Phase 2 writing:** Yuyu writes, or Content Writer (needs CoS's okay)?
 6. **Volume pages:** approve option B at the 12-week checkpoint, or pick A, C or D now?
-7. **Optional paid keyword volumes:** about $0.20 (estimate, §13). Yes or no?
+7. ~~Optional paid keyword volumes~~ Done: approved and pulled 17 Dec 2026, $0.12 (§13). The resulting changes were approved 18 Dec 2026.
 8. **Search Console actions after deploy** (resubmit sitemap, request indexing of `/`): Yuyu does these himself, or approves someone else doing them?
 9. **seogets One Click Setup** for wateraday (it costs seogets AI credits): yes or no?
 
 ---
 
-## 13. Optional DataForSEO volume pull (not run; estimate only)
-- Prices were read from the public DataForSEO pricing pages on 17 Dec 2026, and the endpoint docs through the free docs tool:
-  - Google Ads search volume: $0.06 per task (standard) or $0.09 per task (live), up to 1,000 keywords per task.
-  - Labs live: $0.012 per task + $0.00012 per item.
-
-| # | Call | Payload | Estimated cost |
-|---|---|---|---|
-| 1 | `keywords_data/google_ads/search_volume/live` | One task: about 120 keywords from §3 and the autocomplete file, location US (2840), language en | $0.09 |
-| 2 | `dataforseo_labs/google/keyword_suggestions/live` | 3 tasks: "water intake calculator", "how much water should i drink", "water intake for kids"; limit 100 each, US/en | 3 × ($0.012 + 100 × $0.00012) = $0.072 |
-| 3 | `dataforseo_labs/google/ranked_keywords/live` | 1 task: thewaterintakecalculator.com, limit 100, US/en | $0.012 + 100 × $0.00012 = $0.024 |
-| 4 | `dataforseo_labs/google/bulk_keyword_difficulty/live` | 1 task, about 40 primary and secondary keywords | $0.012 + 40 × $0.00012 ≈ $0.017 |
-| | **Total** | | **≈ $0.20 (estimate)** |
-
-- These figures assume the pricing pages were accurate on 17 Dec. Actual charges can differ if result counts vary.
-- No live SERP calls.
-- Value: it would size the Phase 2 guides and check the keyword priorities. The plan works without it.
+## 13. DataForSEO volume pull (done 17 Dec 2026)
+- Approved by Yuyu on 17 Dec 2026 and run the same day. Source: DataForSEO, Google Ads search volume, United States (2840), English.
+- Calls and cost, as reported by the API:
+  - `keywords_data/google_ads/search_volume/live`: one task, 161 keywords from §3, the autocomplete file and Search Console queries. **$0.09**.
+  - `dataforseo_labs/google/keyword_ideas/live`: one call, limit 150, seeds "water intake calculator", "how much water should i drink" and "water intake for kids". **$0.03**. It returned unrelated "water" terms and added nothing usable.
+  - **Total: $0.12.** The other planned calls (ranked keywords, keyword difficulty) were not run.
+- Volumes are 12-month average monthly US searches. Google Ads gives one shared volume to close variants, so don't add variants together.
+- Several calculator terms spiked in Jun–Aug 2026, so their 12-month averages overstate current demand. "Recent" in §3 means the average of Sep–Nov 2026.
+- "No data" means Google Ads returned nothing, not zero searches. All 14 kids keywords returned no data.
+- Nine phrases were over Google Ads' 10-word limit, so a shorter stand-in was sent for each. These are noted in the CSV.
+- The results changed several keyword choices. Yuyu approved the seven updates on 18 Dec 2026; see the change log below.
+- Caveat: the site is DR 13. The head terms (135,000 and 110,000 a month) are the right long-term targets, but expect the long-tail sections to bring traffic first (estimate).
+- Raw data (box): `/workspace/wateraday/keyword-volumes-2026-12-17.csv`, `/workspace/wateraday/dataforseo-search-volume-raw-2026-12-17.json`, `/workspace/wateraday/dataforseo-keyword-ideas-raw-2026-12-17.json`. Proposal: `/workspace/wateraday/prd-update-proposal-2026-12-17.md`.
 
 ---
 
@@ -690,3 +740,16 @@ GSC, 4 Aug 2025 – 15 Dec 2026, host www.wateraday.com. 62 pages; all others in
   - Autocomplete: `autocomplete-2026-12-17.txt`
   - Live HTML captures: `live_*.html`
 - Repo read at commit `034b165`, read-only. `.env*` files were not opened.
+- DataForSEO volumes (17 Dec 2026): box `/workspace/wateraday/keyword-volumes-2026-12-17.csv` and the raw JSON files listed in §13.
+
+## Change log
+
+### 18 Dec 2026: keyword updates from the DataForSEO volumes (approved by Yuyu)
+1. **By-weight guide:** primary keyword is now "how many ounces of water a day should I drink" (135,000). Title: "How Many Ounces of Water a Day Should You Drink? By Weight | Water a Day". (§3.2, §3.3, §4.6)
+2. **/dehydration:** primary keyword is now "dehydration symptoms" (135,000). Title: "Dehydration Symptoms: Signs, Causes and How to Get Rid of It | Water a Day". "How to get rid of dehydration" (480) stays as an H2. (§3.1, §3.3, §4.3, P1-6)
+3. **Guide order:** by-weight, then "how much water is too much in a day" (moved up from Phase 3), then guidelines, then pregnancy and breastfeeding, then kids. (§1, §3.2, §4.6, §5, §11)
+4. **Mayo Clinic:** trust signal only. Keep the homepage FAQ and citations, but don't target Mayo variants. (§3.1, §3.2, §3.3, §3.4, §4.6)
+5. **Homepage:** title unchanged. Added a creatine FAQ. (§3.1, §4.1, P1-5)
+6. **/volume pages:** the decision stays at the 12-week review, and the everyday high-volume pairs stay indexed even without impressions. (§1, §9, P3-1)
+7. **Dropped targets:** keywords with 30 or fewer searches a month, or no data, are dropped as targets but may still appear in copy. (§3.1, §3.2, §3.5)
+- Also: §13 marked as done ($0.12), and the DR 13 caveat and the US Google Ads source (DataForSEO, 17 Dec 2026) were added.
