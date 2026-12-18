@@ -2,6 +2,7 @@ import Link from 'next/link'
 import {
   ArrowsLeftRight,
   Baby,
+  Barbell,
   BookOpen,
   DropHalf,
   Heart,
@@ -73,6 +74,12 @@ const guides: {
     title: 'Too much water',
     body: 'How much water is too much in a day, the signs of drinking past thirst, and when to get help.',
     icon: Warning,
+  },
+  {
+    href: '/water-intake-with-creatine',
+    title: 'Creatine and water',
+    body: 'How much water to mix with a creatine dose, how much to drink across the day, and what research says about dehydration.',
+    icon: Barbell,
   },
   {
     href: '/water-intake-for-kids',

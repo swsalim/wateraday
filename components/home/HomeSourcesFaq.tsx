@@ -11,6 +11,7 @@ export const NATIONAL_ACADEMIES_WATER_URL =
 export type Faq = {
   question: string
   answer: string
+  link?: { href: string; label: string }
 }
 
 export const homeFaqs: Faq[] = [
@@ -44,6 +45,10 @@ export const homeFaqs: Faq[] = [
     question: 'How much water should I drink with creatine?',
     answer:
       'The International Society of Sports Nutrition position stand on creatine (Kreider and colleagues, 2017) does not set an extra drinking target. It reports that creatine loading holds about 0.5 to 1.0 litre of water in the short term, in line with the small weight gain people see, and that studies have not shown creatine raises the risk of dehydration or cramp. Keep using thirst and your usual daily total. Do not add a fixed number of ounces on top.',
+    link: {
+      href: '/water-intake-with-creatine',
+      label: 'See the full creatine and water guide',
+    },
   },
   {
     question: 'Is the calculator result a medical recommendation?',
@@ -64,7 +69,7 @@ export function HomeSourcesFaq() {
       name: faq.question,
       acceptedAnswer: {
         '@type': 'Answer',
-        text: faq.answer,
+        text: faq.link ? `${faq.answer} ${faq.link.label}.` : faq.answer,
       },
     })),
   }
@@ -150,6 +155,15 @@ export function HomeSourcesFaq() {
                   </dt>
                   <dd className="mt-2 text-base leading-relaxed text-ink-2">
                     {faq.answer}
+                    {faq.link ? (
+                      <>
+                        {' '}
+                        <Link href={faq.link.href} className={linkClass}>
+                          {faq.link.label}
+                        </Link>
+                        .
+                      </>
+                    ) : null}
                   </dd>
                 </div>
               ))}

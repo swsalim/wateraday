@@ -283,7 +283,10 @@ export default async function Home() {
             causes the body to lose fluids and electrolytes that need to be
             replaced. Dehydration can negatively impact athletic performance and
             endurance. Athletes should develop personalized hydration strategies
-            before, during, and after exercise.
+            before, during, and after exercise. If you take creatine, see{' '}
+            <Link href="/water-intake-with-creatine">
+              how much water to drink with creatine
+            </Link>.
           </p>
           <h3 id="certain-health-conditions">Certain health conditions</h3>
           <p>

@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/water-intake-guidelines',
     '/water-intake-by-weight',
     '/drinking-too-much-water',
+    '/water-intake-with-creatine',
     '/water-intake-for-kids',
     '/water-intake-pregnancy',
   ].map((path) => ({

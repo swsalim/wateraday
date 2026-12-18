@@ -202,7 +202,10 @@ export default function WaterIntakeByWeightPage() {
             or 90 kg. Heat, training and illness move the need further. Those
             group figures are on the{' '}
             <Link href="/water-intake-guidelines">guidelines page</Link>. They
-            are not a weight chart.
+            are not a weight chart. If you take creatine, see{' '}
+            <Link href="/water-intake-with-creatine">
+              how much water to drink with creatine
+            </Link>.
           </p>
 
           <h2>Calculate your own estimate</h2>

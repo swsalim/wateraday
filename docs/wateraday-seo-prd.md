@@ -3,6 +3,7 @@
 - Owner: Head of SEO. Written 17 Dec 2026, SGT.
 - Status: draft, waiting on Yuyu's remaining decisions (section 12). Nothing in this document has been built, deployed, submitted or sent.
 - Updated 18 Dec 2026, SGT: Yuyu approved the seven keyword changes from the DataForSEO volume pull (17 Dec 2026). See section 13 and the change log at the end.
+- Updated 18 Dec 2026, SGT: Yuyu approved adding `/water-intake-with-creatine` as Phase 2 slot 3, so Phase 2 now has six guides. Details are in `docs/creatine-water-intake-brief.md` and the change log at the end.
 - Builds on: the 17 Dec diagnosis (box file `/workspace/wateraday/diagnosis-2026-12-17.md`).
 - Copy rule for every suggestion below: natural wording, and never "official", "best" or "top-rated". No doorway or town-swap pages. No IndexNow.
 
@@ -28,12 +29,13 @@ How to read this document:
 1. **Deploy the committed fixes.** This needs Yuyu's yes. Then confirm them live, resubmit the sitemap in Search Console, and request indexing of the homepage.
 2. **Finish the trust layer.** That means contact, privacy and terms pages, the /about title, a cited method, and a homepage "By age" table checked against the source.
 3. **Clean up the technical loose ends.** Schema types and dates, one robots source, real sitemap `lastmod` values, the not-found canonical, and the mobile hero height.
-4. **Build five guides**, in this order (approved 18 Dec 2026, based on US search volume, §13):
+4. **Build six guides**, in this order (approved 18 Dec 2026, based on US search volume, §13; creatine page added as slot 3, approved by Yuyu 18 Dec 2026):
    1. how many ounces of water a day, by weight (135,000 a month)
    2. how much water is too much in a day (12,100), moved up from Phase 3
-   3. recommended daily water intake (3,600). Mayo Clinic is a cited trust source here, not the target.
-   4. pregnancy and breastfeeding (1,600 and 1,300)
-   5. water for kids (Google Ads returned no data)
+   3. how much water should I drink with creatine (5,400), at `/water-intake-with-creatine` (`docs/creatine-water-intake-brief.md`)
+   4. recommended daily water intake (3,600). Mayo Clinic is a cited trust source here, not the target.
+   5. pregnancy and breastfeeding (1,600 and 1,300)
+   6. water for kids (Google Ads returned no data)
    - Caveat: the site is DR 13, so page 1 for the 135,000-a-month head terms will take time. Expect the long-tail sections to bring traffic first (estimate).
 5. **Decide what happens to the 342 `/volume` pages** once the new homepage has 8–12 weeks of data. My recommendation is to keep a curated set and noindex the rest. At that review, also keep indexed the everyday pairs with large US search volume, even if they have no impressions yet (§9).
 
@@ -136,7 +138,7 @@ Evidence codes:
 
 | Page | Primary keyword | Secondary keywords | Evidence |
 |---|---|---|---|
-| `/` | water intake calculator (VOL 33,100; recent 8,433), alongside "how much water should you drink a day" (110,000; recent 126,667). Keep the current title, which covers both | how much water should I drink a day; how much water should I drink (22,200); how much water to drink a day (33,100); daily water intake calculator (27,100, shared with "daily water intake chart"); how to calculate how much water I should drink (1,300); how much water should i drink with creatine (5,400, as an FAQ); recommended water intake by age (880); how much water should i drink a day in litres (880). Mayo Clinic mentions stay as a trust signal only (§3.4). Dropped as a target: water intake calculator by age and weight (30) | GSC: "how much water should i drink" 892 impressions, pos 4.27; "…a day" 355, pos 4.14; "how to calculate how much water i should drink a day" 1 impression, pos 2. AC: "water intake calculator" offers "by age", "by weight", "by weight and height", "by age and weight", "kg litre", "pregnancy"; "mayo clinic water intake" offers "mayo clinic water intake calculator"; "how much water should i drink a day mayo clinic" offers "how much water to drink a day calculator mayo clinic" |
+| `/` | water intake calculator (VOL 33,100; recent 8,433), alongside "how much water should you drink a day" (110,000; recent 126,667). Keep the current title, which covers both | how much water should I drink a day; how much water should I drink (22,200); how much water to drink a day (33,100); daily water intake calculator (27,100, shared with "daily water intake chart"); how to calculate how much water I should drink (1,300); how much water should i drink with creatine (5,400, as an FAQ that links to `/water-intake-with-creatine`, which owns the keyword from 18 Dec 2026); recommended water intake by age (880); how much water should i drink a day in litres (880). Mayo Clinic mentions stay as a trust signal only (§3.4). Dropped as a target: water intake calculator by age and weight (30) | GSC: "how much water should i drink" 892 impressions, pos 4.27; "…a day" 355, pos 4.14; "how to calculate how much water i should drink a day" 1 impression, pos 2. AC: "water intake calculator" offers "by age", "by weight", "by weight and height", "by age and weight", "kg litre", "pregnancy"; "mayo clinic water intake" offers "mayo clinic water intake calculator"; "how much water should i drink a day mayo clinic" offers "how much water to drink a day calculator mayo clinic" |
 | `/about` | (brand / trust page, no target keyword) | how the water intake calculator works | Trust page |
 | `/dehydration` | **dehydration symptoms** (VOL 135,000; recent 126,667) | signs of dehydration (74,000); signs of dehydration in adults (9,900); how to rehydrate (3,600); dehydration symptoms in adults (1,000); how to get rid of dehydration (480; keep as an H2, since the page is at about pos 2.4 for it) | GSC: "how to get rid of dehydration" 87 impressions, pos 2.43. AC: "signs of dehydration" offers "in adults", "in elderly", "in women" |
 | `/volume-converter` | liquid volume converter | liters to gallons; cups to ml; ml to liters; ounces to liters | GSC: /volume-converter 136 impressions, pos 3.26. GSC queries: "ml in a gallon", "teaspoon to ml", "cup in liter" |
@@ -147,12 +149,13 @@ Each page has a distinct intent, and none is a template swap.
 
 | Proposed route | Primary keyword | Secondary keywords | Evidence (AC, 17 Dec) | Phase |
 |---|---|---|---|---|
-| `/water-intake-guidelines` | recommended daily water intake (VOL 3,600; recent 4,133) | daily water intake guidelines (40); daily water intake chart (shares 27,100 with "daily water intake calculator"). Mayo Clinic is cited as a source, not a target (§3.4). Dropped as targets: mayo clinic water intake recommendation, mayo clinic daily water intake, how many ounces of water a day mayo clinic (all no data) | AC: "mayo clinic water intake" offers "recommendation", "guide", "daily water intake"; GSC: "recommended daily water intake" 2 impressions, pos 5; VOL | 2 (3rd) |
+| `/water-intake-guidelines` | recommended daily water intake (VOL 3,600; recent 4,133) | daily water intake guidelines (40); daily water intake chart (shares 27,100 with "daily water intake calculator"). Mayo Clinic is cited as a source, not a target (§3.4). Dropped as targets: mayo clinic water intake recommendation, mayo clinic daily water intake, how many ounces of water a day mayo clinic (all no data) | AC: "mayo clinic water intake" offers "recommendation", "guide", "daily water intake"; GSC: "recommended daily water intake" 2 impressions, pos 5; VOL | 2 (4th) |
 | `/water-intake-by-weight` | **how many ounces of water a day should I drink** (VOL 135,000; recent 146,667) | how many ounces of water a day (18,100); how many cups of water a day should i drink (12,100; recent 18,833); how many liters of water a day should you drink (9,900); how much water should i drink a day in oz (6,600); water intake by weight (880); how much water should I drink based on my weight (390); water intake calculator by weight (320); half your body weight in ounces of water (140); water intake by weight in kg / lb. Dropped as targets: water intake calculator by weight and height (30), half your body weight in ounces of water calculator (10), water intake calculator by body weight (no data) | AC: "water intake calculator by weight" offers "by body weight", "by weight and height", "daily … by weight"; "how much water should i drink a day in oz" offers "by weight", "calculator", "per weight"; "half your body weight in ounces of water" offers "calculator"; VOL | 2 (1st) |
-| `/water-intake-for-kids` | how much water should a child drink a day (VOL: no data for any kids keyword) | water intake for kids; water intake chart for kids; how much water should a 5 year old drink; how many cups of water should a kid drink | AC: "water intake for kids" offers "per day", "chart for kids", "calculator for kids"; "how much water should a child drink" offers "a day", "in ml", "toddler"; "how much water should a 5 year old drink" offers "in litres", "in ml" | 2 (5th) |
-| `/water-intake-pregnancy` | how much water should I drink while pregnant (VOL 1,600; recent 1,600) | how much water should I drink while breastfeeding (1,300); water intake pregnancy (390); water intake during pregnancy in litres (50). Dropped as targets: water intake pregnancy calculator (10), pregnancy water intake calculator (20) | AC: "water intake pregnancy" offers "calculator", "in litres", "third trimester"; "how much water should i drink while pregnant" offers "calculator", "first/second/3rd trimester"; "how much water should i drink breastfeeding" offers "calculator", "oz"; VOL | 2 (4th) |
+| `/water-intake-for-kids` | how much water should a child drink a day (VOL: no data for any kids keyword) | water intake for kids; water intake chart for kids; how much water should a 5 year old drink; how many cups of water should a kid drink | AC: "water intake for kids" offers "per day", "chart for kids", "calculator for kids"; "how much water should a child drink" offers "a day", "in ml", "toddler"; "how much water should a 5 year old drink" offers "in litres", "in ml" | 2 (6th) |
+| `/water-intake-pregnancy` | how much water should I drink while pregnant (VOL 1,600; recent 1,600) | how much water should I drink while breastfeeding (1,300); water intake pregnancy (390); water intake during pregnancy in litres (50). Dropped as targets: water intake pregnancy calculator (10), pregnancy water intake calculator (20) | AC: "water intake pregnancy" offers "calculator", "in litres", "third trimester"; "how much water should i drink while pregnant" offers "calculator", "first/second/3rd trimester"; "how much water should i drink breastfeeding" offers "calculator", "oz"; VOL | 2 (5th) |
 | `/water-intake-exercise-heat` (speculative) | how much water should an athlete drink a day (VOL 390) | how much water should I drink when exercising (70); how much water should i drink during exercise (70). Dropped as targets: how much water should i drink in hot weather (10), water intake calculator for athletes (10) | AC: "how much water should i drink when exercising" offers "during/before/after exercise"; "how much water should i drink in hot weather" offers several variants | 3 |
 | `/drinking-too-much-water` | **how much water is too much in a day** (VOL 12,100; recent 9,900) | can you drink too much water (8,100); can you drink too much water and die (4,400); can you drink too much water in a day (1,000) | AC: "can you drink too much water" offers "in a day", "and die", "at once"; VOL | 2 (2nd, moved up from Phase 3) |
+| `/water-intake-with-creatine` | **how much water should i drink with creatine** (VOL 5,400; recent 4,733) | how much water to drink with creatine; how much water with 5g creatine; how much water should i drink with creatine a day; how much water should i drink with creatine loading phase; creatine water intake calculator; creatine water intake by weight; does creatine dehydrate you; how many ounces of water should i drink with creatine. These long-tail variants come from autocomplete and have no verified volumes. | VOL (DataForSEO, 17 Dec 2026). AC (18 Dec 2026): "how much water should i drink with creatine" offers "a day", "monohydrate", "gummies", "3g", "in oz", "5g", "women", "loading phase", "calculator"; "creatine water intake" offers "calculator", "by weight", "chart", "per kg". Brief: `docs/creatine-water-intake-brief.md` | 2 (3rd, added 18 Dec 2026) |
 | `/water-intake-older-adults` (speculative) | how much water should an elderly person drink a day (VOL 110) | how much water should an elderly person drink (170); signs of dehydration in elderly (480), which could instead be a section on /dehydration. Dropped as a target: how much water should an older person drink a day (10) | AC offers several variants | 3 |
 
 ### 3.3 Variants and where they belong
@@ -169,6 +172,7 @@ Each variant gets one owning page, so pages don't compete with each other.
 | "pregnancy", "breastfeeding" | `/water-intake-pregnancy` | Values must come from cited sources. No adult-calculator adjustment unless a source supports one. |
 | "how to get rid of dehydration" | `/dehydration` | Already at position 2.43, so make the page answer this directly, as an H2. |
 | "dehydration symptoms", "signs of dehydration" | `/dehydration` | Added 18 Dec. "dehydration symptoms" (135,000) is the page's primary keyword. |
+| "with creatine", "on creatine", "creatine water intake", mixing 3 g or 5 g, loading phase | `/water-intake-with-creatine` | Added 18 Dec. The homepage keeps its creatine FAQ as the short answer and links to this page. Don't say creatine needs extra water on top of the normal daily amount; no trial sets a creatine-specific target. |
 
 ### 3.4 Mayo Clinic terms: trust signal only (approved 18 Dec 2026)
 - VOL: "mayo clinic water intake calculator" averages 8,100 a month, but almost all of that came from Jun–Aug 2026 (18,100–40,500). It was 10–20 a month from Sep to Nov 2026.
@@ -199,7 +203,7 @@ Dropped as keyword targets only. They can still appear naturally in copy.
   - "Convert water volumes"
   - "Everyday measures"
   - "Keep learning" → retitle to "Water intake guides"
-- **FAQ** (under "Water intake questions", approved 18 Dec 2026): add "How much water should I drink with creatine?" (VOL 5,400; recent 4,733). Answer from a cited source, and add it to the FAQPage JSON-LD so the markup matches the visible FAQ. Optional: "How much water should I drink a day to lose weight?" (1,900).
+- **FAQ** (under "Water intake questions", approved 18 Dec 2026): add "How much water should I drink with creatine?" (VOL 5,400; recent 4,733). Answer from a cited source, and add it to the FAQPage JSON-LD so the markup matches the visible FAQ. Keep this FAQ after `/water-intake-with-creatine` is built, and link the answer to that page (§3.2, §5). Optional: "How much water should I drink a day to lose weight?" (1,900).
 - **H3s:** keep the existing ones ("Body", "Movement", "Heat", "Environment", "Health and life stage", "Too little", "Too much", "By age", "Dehydration signs").
   - Add one H3 per new guide card under "Water intake guides".
 - **"Footer" as an H2:** a visually hidden "Footer" heading shows up as an H2 on every page (live, verified). Change it to an `aria-label` on `<footer>`, not a heading.
@@ -248,7 +252,7 @@ Dropped as keyword targets only. They can still appear naturally in copy.
 ### 4.6 Proposed guides: title, meta, H1 and outline
 All of these must be written by a person (or a Content Writer, if CoS approves), checked against the cited sources, and dated.
 
-**`/water-intake-guidelines`** (Phase 2, 3rd)
+**`/water-intake-guidelines`** (Phase 2, 4th)
 - Primary keyword: "recommended daily water intake" (VOL 3,600). Mayo Clinic is a cited source in "What Mayo Clinic says", not a target (§3.4).
 - Title: "Recommended Daily Water Intake: What Health Guidelines Say | Water a Day"
 - Meta: "How much water health bodies suggest each day, from the National Academies to Mayo Clinic, in litres, cups and ounces, and why your number may differ."
@@ -278,7 +282,7 @@ All of these must be written by a person (or a Content Writer, if CoS approves),
   - "Sources"
 - Requirement: every rule of thumb must cite a source, or be clearly labelled as a common rule with no single authoritative source.
 
-**`/water-intake-for-kids`** (Phase 2, 5th)
+**`/water-intake-for-kids`** (Phase 2, 6th)
 - Title: "How Much Water Should a Child Drink a Day? By Age | Water a Day"
 - Meta: "Daily water needs for children and teens by age, in litres, cups and ounces, based on National Academies adequate intakes, plus signs a child needs more."
 - H1: "How much water should a child drink a day?"
@@ -291,7 +295,7 @@ All of these must be written by a person (or a Content Writer, if CoS approves),
   - "Sources"
 - No calculator.
 
-**`/water-intake-pregnancy`** (Phase 2, 4th)
+**`/water-intake-pregnancy`** (Phase 2, 5th)
 - Title: "Water Intake During Pregnancy and Breastfeeding | Water a Day"
 - Meta: "How much water health guidelines suggest during pregnancy and breastfeeding, in litres, cups and ounces, and when to talk to your doctor or midwife."
 - H1: "How much water should you drink while pregnant or breastfeeding?"
@@ -310,6 +314,28 @@ All of these must be written by a person (or a Content Writer, if CoS approves),
 - H1: "How much water is too much in a day?"
 - Outline to draft before writing: how much is too much (cited), signs of drinking too much, who is at higher risk, can you drink too much water, when to get medical help, Sources.
 - Every number must come from a linked primary source. Include the medical disclaimer.
+
+**`/water-intake-with-creatine`** (Phase 2, 3rd; added 18 Dec 2026, approved by Yuyu)
+- Full brief: `docs/creatine-water-intake-brief.md` (keywords, headings, links and fact-check rules).
+- Primary keyword: "how much water should i drink with creatine" (VOL 5,400; recent 4,733). Secondary variants (mixing 5 g or 3 g, daily total, loading phase, ounces, by weight or chart, calculator, "does creatine dehydrate you") come from autocomplete and have no verified volumes.
+- Title: "How Much Water Should You Drink with Creatine? | Water a Day"
+- Meta: "How much water to mix with a 3–5 g creatine dose, how much to drink across the day, what changes in a loading phase, and what the research says about dehydration and cramps."
+- H1: "How much water should you drink with creatine?"
+- Short answer under the H1: mix each 3–5 g dose with about a glass of water; across the day, drink your usual amount for your body weight, activity and heat.
+- H2s:
+  - "How much water to mix with creatine" (H3s: "5 g of creatine", "3 g of creatine", "Gummies, HCl and other forms")
+  - "How much water to drink a day while taking creatine"
+  - "Creatine water intake by body weight (chart)": the site's own calculator estimate by body weight in kg and lb, labelled as the normal estimate, not a creatine-adjusted target. No "creatine buffer".
+  - "Loading phase vs maintenance: does it change how much you drink?" (H3s: "Loading phase (about 20 g a day for 5–7 days)", "Maintenance (3–5 g a day)")
+  - "Does creatine dehydrate you or cause cramps?"
+  - "Creatine and water weight"
+  - "How much water is too much on creatine?"
+  - "Signs you need more fluids"
+  - "Who should ask a doctor first"
+  - "Calculate your own estimate"
+  - "Creatine and water questions" (visible FAQ, with FAQPage JSON-LD)
+  - "Sources"
+- Guardrails: don't say creatine requires extra water on top of the normal daily amount, and don't repeat the myth that creatine causes dehydration or cramps. Cite the ISSN position stand (Kreider et al. 2017) and Lopez et al. 2009. Keep mixing water and daily total separate. Verify the mixing amount (about 75 mL per gram, currently from Legion, a secondary source) against a primary or manufacturer source. Include the medical disclaimer and a visible "Last reviewed" date.
 
 ### 4.7 Fact-checking before any publish
 
@@ -341,9 +367,14 @@ All of these must be written by a person (or a Content Writer, if CoS approves),
 1. **Hub and spoke**
    - The homepage is the hub.
    - Each new guide links to `/#calculator` once in the intro and once in its "calculate your own estimate" section. Vary the anchors naturally: "water intake calculator", "calculate your daily water intake".
-   - The homepage "Water intake guides" section links to every guide.
+   - The homepage "Water intake guides" section links to every guide, including `/water-intake-with-creatine` (card "Creatine and water").
 2. **Cross-links between guides**
-   - guidelines ↔ by-weight ↔ too much water ↔ kids ↔ pregnancy ↔ dehydration
+   - guidelines ↔ by-weight ↔ too much water ↔ kids ↔ pregnancy ↔ dehydration ↔ creatine
+   - Creatine page (added 18 Dec 2026):
+     - The homepage creatine FAQ links to `/water-intake-with-creatine` at the end of its answer.
+     - `/water-intake-by-weight` links to it once in the body, for example in "Why weight is only one factor".
+     - `/dehydration` may link to it once if it has a section on causes or myths.
+     - The creatine page links to `/#calculator`, `/water-intake-by-weight`, `/drinking-too-much-water` and `/dehydration`.
    - Each guide links to 2–3 relevant siblings in the body, not in a sitewide block.
 3. **Footer**
    - Add About, Contact, Privacy and Terms.
@@ -585,6 +616,7 @@ Hacker opens PRs only. Nothing is merged or deployed without Yuyu's yes. Each br
   - At 390 px width, the "Your daily estimate" number is visible without scrolling.
   - The calculator's server-rendered default is still non-zero.
   - The creatine FAQ is visible and present in the FAQPage JSON-LD, and cites a source.
+  - Once `/water-intake-with-creatine` exists, the FAQ answer links to it (added 18 Dec 2026).
 
 **P1-6: /dehydration retarget (primary keyword "dehydration symptoms", approved 18 Dec 2026)**
 - File: `app/(marketing)/dehydration/page.tsx`.
@@ -596,7 +628,7 @@ Hacker opens PRs only. Nothing is merged or deployed without Yuyu's yes. Each br
 - Changes: apply the §4.4 and §4.5 titles, descriptions and headings, plus the pluralisation and capitalisation fixes.
 - Checks: spot-check 5 pairs (L→US gal, ml→US cup, cubic-foot→L, US tbsp→ml, imperial pint→L) for correct plurals, symbols and factors.
 
-### Phase 2: strategic content (5 guides, about 1 PR each)
+### Phase 2: strategic content (6 guides, about 1 PR each)
 - Who writes: Yuyu, or Content Writer if CoS approves. Hacker only builds the pages.
 - Each guide needs:
   - the §4.6 outline
@@ -612,9 +644,10 @@ Hacker opens PRs only. Nothing is merged or deployed without Yuyu's yes. Each br
   Order updated 18 Dec 2026 by US search volume (approved by Yuyu):
   1. `/water-intake-by-weight`: "how many ounces of water a day should I drink" (135,000). Pilot this one first.
   2. `/drinking-too-much-water`: "how much water is too much in a day" (12,100). Moved up from Phase 3.
-  3. `/water-intake-guidelines`: "recommended daily water intake" (3,600). Mayo Clinic is a cited source only.
-  4. `/water-intake-pregnancy`: "how much water should I drink while pregnant" (1,600) and "…while breastfeeding" (1,300).
-  5. `/water-intake-for-kids`: "how much water should a child drink a day" (no data).
+  3. `/water-intake-with-creatine`: "how much water should i drink with creatine" (5,400). Added 18 Dec 2026 (approved by Yuyu); see `docs/creatine-water-intake-brief.md` and §4.6.
+  4. `/water-intake-guidelines`: "recommended daily water intake" (3,600). Mayo Clinic is a cited source only.
+  5. `/water-intake-pregnancy`: "how much water should I drink while pregnant" (1,600) and "…while breastfeeding" (1,300).
+  6. `/water-intake-for-kids`: "how much water should a child drink a day" (no data).
   - Caveat: the site is DR 13, so the 135,000-a-month head terms are long-term targets. The long-tail sections should bring traffic first (estimate).
 - Checks per guide: returns 200 with a www self canonical; title, H1 and meta as §4.6; every number cites a source; no "official", "best" or "top-rated"; linked from the homepage and at least one sibling.
 
@@ -753,3 +786,8 @@ GSC, 4 Aug 2025 – 15 Dec 2026, host www.wateraday.com. 62 pages; all others in
 6. **/volume pages:** the decision stays at the 12-week review, and the everyday high-volume pairs stay indexed even without impressions. (§1, §9, P3-1)
 7. **Dropped targets:** keywords with 30 or fewer searches a month, or no data, are dropped as targets but may still appear in copy. (§3.1, §3.2, §3.5)
 - Also: §13 marked as done ($0.12), and the DR 13 caveat and the US Google Ads source (DataForSEO, 17 Dec 2026) were added.
+
+### 18 Dec 2026: creatine page added as Phase 2 slot 3 (approved by Yuyu)
+- Added `/water-intake-with-creatine` (primary keyword "how much water should i drink with creatine", 5,400 a month) as Phase 2 slot 3. Phase 2 now has six guides: by-weight, too much water, creatine, guidelines, pregnancy and breastfeeding, kids. (§1, §3.2, §4.6, §11)
+- The homepage creatine FAQ stays and links to the new page. `/water-intake-with-creatine` owns the creatine variants. (§3.1, §3.3, §4.1, §5, P1-5)
+- Research and page spec: `docs/creatine-water-intake-brief.md`. No new DataForSEO spend.
