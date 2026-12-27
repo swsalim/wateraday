@@ -35,14 +35,16 @@ export function GuideShelf({ cards }: { cards: Record<string, ReactNode> }) {
       className="mx-auto max-w-6xl scroll-mt-16 px-5 py-10 md:px-8 md:py-14"
     >
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h2 className="font-serif text-3xl md:text-4xl">Browse the library</h2>
-        <label className="flex w-full items-center gap-2 rounded-xl border border-rule bg-paper px-4 focus-within:ring-2 focus-within:ring-teal-600 sm:w-72">
+        <h2 className="font-heading text-3xl font-bold md:text-4xl">
+          Browse the library
+        </h2>
+        <label className="border-rule bg-paper flex w-full items-center gap-2 rounded-xl border px-4 focus-within:ring-2 focus-within:ring-teal-600 sm:w-72">
           <MagnifyingGlass aria-hidden size={20} />
           <input
             type="search"
             aria-label="Search guides"
             placeholder="Search guides"
-            className="min-w-0 flex-1 bg-transparent py-3 text-ink outline-none placeholder:text-ink-2 placeholder:opacity-100"
+            className="text-ink placeholder:text-ink-2 min-w-0 flex-1 bg-transparent py-3 outline-none placeholder:opacity-100"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
           />
@@ -54,13 +56,13 @@ export function GuideShelf({ cards }: { cards: Record<string, ReactNode> }) {
             key={name}
             href={name ? `#${categoryId(name)}` : '#library'}
             aria-current={category === name ? 'true' : undefined}
-            className="rounded-full border border-rule px-4 py-3 text-sm font-semibold hover:border-teal-700 aria-[current=true]:border-teal-700 aria-[current=true]:bg-teal-700 aria-[current=true]:text-white"
+            className="border-rule rounded-full border px-4 py-3 text-sm font-semibold hover:border-teal-700 aria-[current=true]:border-teal-700 aria-[current=true]:bg-teal-700 aria-[current=true]:text-white"
           >
             {name || 'All guides'}
           </a>
         ))}
       </nav>
-      <p className="mb-5 text-sm text-ink-2" role="status">
+      <p className="text-ink-2 mb-5 text-sm" role="status">
         {results.length} {results.length === 1 ? 'guide' : 'guides'}
         {category ? ` in ${category}` : ''}
       </p>
@@ -71,7 +73,7 @@ export function GuideShelf({ cards }: { cards: Record<string, ReactNode> }) {
           ))}
         </div>
       ) : (
-        <div className="rounded-2xl bg-paper-2 p-8">
+        <div className="bg-paper-2 rounded-2xl p-8">
           <p>No guides match your search in this collection.</p>
           <a
             href="#library"

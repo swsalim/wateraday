@@ -12,16 +12,16 @@ export function DirectoryBadges() {
       <p className="sr-only">Featured on</p>
       <ul
         role="list"
-        className="flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain pb-1 [-ms-overflow-style:none] [scrollbar-width:thin] [&::-webkit-scrollbar]:h-1.5"
+        className="scrollbar-none flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain pb-1 [-ms-overflow-style:none]"
         aria-label="Directory badges"
       >
         {directoryBadges.map((badge) => (
-          <li key={badge.href} className="snap-start shrink-0">
+          <li key={badge.href} className="shrink-0 snap-start">
             <a
               href={badge.href}
               target="_blank"
               rel={badge.rel ?? 'noopener noreferrer'}
-              className="inline-flex h-9 items-center rounded-[var(--radius-button)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              className="focus-visible:outline-focus inline-flex h-9 items-center rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2"
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- remote SVG badges */}
               <img
@@ -31,7 +31,7 @@ export function DirectoryBadges() {
                 height={badge.height ?? 40}
                 loading="lazy"
                 decoding="async"
-                className="h-9 w-auto max-w-[11rem] object-contain object-left"
+                className="h-9 w-auto max-w-44 object-contain object-left"
               />
             </a>
           </li>

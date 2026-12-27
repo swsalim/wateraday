@@ -47,7 +47,7 @@ const linkProps = {
 export default function AboutPage() {
   return (
     <>
-      <div className="mx-auto max-w-3xl px-6 py-12 md:px-8 md:py-16">
+      <div className="mx-auto max-w-5xl px-6 py-12 md:px-8 md:py-16">
         <PageHeader
           icon={User}
           title="About Water a Day"
@@ -57,7 +57,7 @@ export default function AboutPage() {
       </div>
 
       <Wrapper className="pt-0">
-        <Prose className="mx-auto max-w-[65ch]">
+        <Prose className="mx-auto max-w-5xl">
           <h2>Who runs this site</h2>
           <p>
             Water a Day is run by{' '}
@@ -71,21 +71,17 @@ export default function AboutPage() {
 
           <h2>How the calculator works</h2>
           <p>
-            The{' '}
-            <Link href="/#calculator">water intake calculator</Link> on the
-            homepage asks for five things: sex, age, weight, height and
-            activity level. You can switch between metric units (kg and cm) and
-            US units (lb and inches). The age slider covers adults from 18 to
-            100.
+            The <Link href="/#calculator">water intake calculator</Link> on the
+            homepage asks for five things: sex, age, weight, height and activity
+            level. You can switch between metric units (kg and cm) and US units
+            (lb and inches). The age slider covers adults from 18 to 100.
           </p>
           <p>
             It starts with the Mifflin–St Jeor equation, which estimates resting
             energy needs in calories:
           </p>
           <ul>
-            <li>
-              Men: 10 × weight (kg) + 6.25 × height (cm) − 5 × age + 5
-            </li>
+            <li>Men: 10 × weight (kg) + 6.25 × height (cm) − 5 × age + 5</li>
             <li>
               Women: 10 × weight (kg) + 6.25 × height (cm) − 5 × age − 161
             </li>
@@ -98,17 +94,16 @@ export default function AboutPage() {
             Cups are US cups of about 237 ml.
           </p>
           <p>
-            Water a Day uses its own rule of thumb here: one millilitre of
-            water for each calorie of that estimate. The National Academies and
-            Mayo Clinic do not publish this formula, and it is not a clinical
+            Water a Day uses its own rule of thumb here: one millilitre of water
+            for each calorie of that estimate. The National Academies and Mayo
+            Clinic do not publish this formula, and it is not a clinical
             measurement. Your result updates as you change the inputs, and
             nothing you enter is saved or sent anywhere by the calculator.
           </p>
 
           <h2>Sources</h2>
           <p>
-            The general guidance on the site draws on two public health
-            sources:
+            The general guidance on the site draws on two public health sources:
           </p>
           <ul>
             <li>
@@ -116,8 +111,8 @@ export default function AboutPage() {
                 National Academies of Sciences, Engineering, and Medicine:
                 Dietary Reference Intakes for Water
               </a>
-              . It sets an adequate intake for total water of about 3.7 litres
-              a day for men and 2.7 litres a day for women, counting drinking
+              . It sets an adequate intake for total water of about 3.7 litres a
+              day for men and 2.7 litres a day for women, counting drinking
               water, other beverages and the moisture in food.
             </li>
             <li>
@@ -158,8 +153,8 @@ export default function AboutPage() {
 
           <h2>Contact</h2>
           <p>
-            Questions, corrections or suggestions are welcome. You can find
-            Yuyu and his other projects at{' '}
+            Questions, corrections or suggestions are welcome. You can find Yuyu
+            and his other projects at{' '}
             <a href="https://www.yuurrific.com" {...linkProps}>
               yuurrific.com
             </a>

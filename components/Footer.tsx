@@ -72,6 +72,11 @@ const projects: Project[] = [
     target: '_blank',
   },
   {
+    url: 'https://keywordgap.com/?ref=wateraday.com',
+    name: 'Keyword Gap',
+    target: '_blank',
+  },
+  {
     url: 'https://www.indieworldmap.com/?ref=wateraday.com',
     name: 'Indie World Map',
     target: '_blank',
@@ -79,6 +84,26 @@ const projects: Project[] = [
   {
     url: 'https://hiddengems.lol/?ref=wateraday.com',
     name: 'Hidden Gems',
+    target: '_blank',
+  },
+  {
+    url: 'https://www.whatismyscreensize.com/?ref=wateraday.com',
+    name: 'What is my screen size?',
+    target: '_blank',
+  },
+  {
+    url: 'https://pixdazzle.com/?ref=wateraday.com',
+    name: 'Pixdazzle',
+    target: '_blank',
+  },
+  {
+    url: 'https://www.mainan.fun/?ref=wateraday.com',
+    name: 'Mainan',
+    target: '_blank',
+  },
+  {
+    url: 'https://sudokuunlimited.com/?ref=wateraday.com',
+    name: 'Sudoku Unlimited',
     target: '_blank',
   },
 ]
@@ -90,7 +115,7 @@ export function Footer() {
         <div className="mb-8 flex flex-wrap items-center gap-5 border-b border-white/20 pb-6">
           <Link
             href="/"
-            className="mr-auto flex items-center gap-2 font-heading text-2xl font-bold"
+            className="mr-auto flex items-center gap-2 font-heading text-lg font-bold"
           >
             <Drop weight="duotone" className="text-aqua" aria-hidden />
             Water a Day

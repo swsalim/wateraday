@@ -24,7 +24,7 @@ export function WaterToolLayout({
         <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8 lg:py-12">
           <nav
             aria-label="Breadcrumb"
-            className="flex gap-2 text-sm font-semibold text-ink-3"
+            className="text-ink-3 flex gap-2 text-sm font-semibold"
           >
             <Link href="/" className="hover:underline">
               Home
@@ -38,18 +38,18 @@ export function WaterToolLayout({
             </span>
           </nav>
           <header className="mb-8 mt-5 grid items-end gap-4 lg:grid-cols-[1.5fr_1fr] lg:gap-12">
-            <h1 className="text-balance font-heading text-4xl font-bold leading-[1.02] tracking-tight text-ink sm:text-5xl lg:text-6xl">
+            <h1 className="font-heading text-ink text-balance text-4xl font-bold leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl">
               {title}
             </h1>
-            <p className="max-w-xl leading-relaxed text-ink-2 sm:text-lg">
+            <p className="text-ink-2 max-w-xl leading-relaxed sm:text-lg">
               {intro}
             </p>
           </header>
           {tool}
         </div>
       </div>
-      <div className="mx-auto w-full max-w-4xl px-5 py-12 sm:px-8 lg:py-16">
-        <Prose className="prose-h2:font-serif prose-h2:text-3xl prose-h2:font-normal prose-h2:text-ink prose-h3:text-ink prose-p:text-ink-2 prose-a:text-[#087773] prose-strong:text-ink prose-table:tabular-nums prose-th:text-ink prose-td:text-ink-2 sm:prose-h2:text-4xl dark:prose-a:text-[#74ede1] [&_caption]:pb-4 [&_caption]:text-left [&_caption]:text-ink-3 [&_tr]:border-rule">
+      <div className="mx-auto w-full max-w-5xl px-5 py-12 sm:px-8 lg:py-16">
+        <Prose className="prose-h2:font-heading prose-h2:text-3xl prose-h2:font-bold prose-h2:text-ink prose-h3:text-ink prose-p:text-ink-2 prose-a:text-[#087773] prose-strong:text-ink prose-table:tabular-nums prose-th:text-ink prose-td:text-ink-2 sm:prose-h2:text-4xl dark:prose-a:text-[#74ede1] [&_caption]:text-ink-3 [&_tr]:border-rule [&_caption]:pb-4 [&_caption]:text-left">
           {children}
         </Prose>
         <div className="mt-12">{related}</div>
@@ -72,7 +72,7 @@ export function WaterPanel({
 }) {
   return (
     <div className="grid items-center gap-7 lg:grid-cols-[1.1fr_1fr] lg:gap-x-12">
-      <div className="min-w-0 space-y-5 rounded-3xl border border-rule bg-surface p-5 shadow-sm sm:p-7">
+      <div className="border-rule bg-surface min-w-0 space-y-5 rounded-3xl border p-5 shadow-sm sm:p-7">
         {children}
       </div>
       <div
@@ -82,7 +82,7 @@ export function WaterPanel({
       >
         {result}
       </div>
-      <p className="text-sm leading-relaxed text-ink-2 lg:col-span-2 [&_a]:font-bold [&_a]:underline [&_a]:underline-offset-4">
+      <p className="text-ink-2 text-sm leading-relaxed lg:col-span-2 [&_a]:font-bold [&_a]:underline [&_a]:underline-offset-4">
         {note}
       </p>
     </div>

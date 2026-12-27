@@ -34,13 +34,13 @@ export default function GuidesPage() {
             <h1 className="font-heading text-5xl font-bold leading-none tracking-tight sm:text-6xl lg:text-7xl">
               Hydration guides
             </h1>
-            <p className="mt-5 max-w-md text-lg leading-relaxed text-ink-2">
+            <p className="text-ink-2 mt-5 max-w-md text-lg leading-relaxed">
               What counts toward your daily water intake? Start with the
               evidence, then see how your routine, health and stage of life
               change what you need.
             </p>
             <Link
-              className="group mt-6 inline-flex items-center gap-2 font-bold text-teal-700 dark:text-aqua"
+              className="dark:text-aqua group mt-6 inline-flex items-center gap-2 font-bold text-teal-700"
               href="/guides/water-intake-guidelines"
             >
               Start with daily guidelines{' '}
@@ -49,16 +49,16 @@ export default function GuidesPage() {
           </div>
           <Link
             href={`/guides/${featured.slug}`}
-            className="group grid items-center rounded-3xl bg-surface p-5 shadow-sm sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2"
+            className="bg-surface group grid items-center rounded-3xl p-5 shadow-sm sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2"
           >
             <div className="mx-auto w-full max-w-56">
               <GuideArt slug={featured.slug} />
             </div>
             <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-teal-700 dark:text-aqua">
+              <span className="dark:text-aqua text-xs font-bold uppercase tracking-widest text-teal-700">
                 Featured guide
               </span>
-              <h2 className="mt-2 font-serif text-2xl leading-tight lg:text-3xl">
+              <h2 className="font-heading mt-2 text-xl font-semibold leading-8 lg:text-2xl">
                 {featured.title}
               </h2>
               <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold">
@@ -78,18 +78,18 @@ export default function GuidesPage() {
               href={`/guides/${guide.slug}`}
               className="group block"
             >
-              <div className="overflow-hidden rounded-2xl bg-paper-2 px-6 py-3">
-                <div className="mx-auto flex aspect-[3/2] max-w-72 items-center justify-center motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105">
+              <div className="bg-paper-2 overflow-hidden rounded-2xl px-6 py-3">
+                <div className="aspect-3/2 mx-auto flex max-w-72 items-center justify-center motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105">
                   <GuideArt slug={guide.slug} />
                 </div>
               </div>
-              <div className="mt-4 flex items-center justify-between gap-2 text-sm text-ink-2">
-                <span className="font-semibold text-teal-700 dark:text-aqua">
+              <div className="text-ink-2 mt-4 flex items-center justify-between gap-2 text-sm">
+                <span className="dark:text-aqua font-semibold text-teal-700">
                   {guide.category}
                 </span>
                 {guide.minutes} min read
               </div>
-              <h3 className="mt-2 text-balance font-heading text-2xl font-semibold leading-tight tracking-tight group-hover:underline group-hover:underline-offset-4">
+              <h3 className="font-heading mt-2 text-xl font-semibold leading-8 tracking-tight group-hover:underline group-hover:underline-offset-4">
                 {guide.title}
               </h3>
             </Link>,

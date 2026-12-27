@@ -19,6 +19,8 @@ import {
   Warning,
 } from '@phosphor-icons/react/ssr'
 
+import { cn } from '@/lib/utils'
+
 import { WaterGlasses } from './guide/WaterGlasses'
 
 const guides: {
@@ -204,8 +206,8 @@ export function DirectoryGroups({ compact = false }: { compact?: boolean }) {
           <h3
             className={
               compact
-                ? 'mb-3 font-heading text-lg text-aqua'
-                : 'mb-3 font-heading text-2xl font-bold tracking-tight'
+                ? 'font-heading text-aqua mb-3 text-lg font-bold'
+                : 'font-heading mb-3 text-2xl font-bold tracking-tight'
             }
           >
             {label}
@@ -214,21 +216,21 @@ export function DirectoryGroups({ compact = false }: { compact?: boolean }) {
             <Link
               href={href}
               key={href}
-              className={`group flex items-center gap-3 ${compact ? 'py-2 text-sm text-ice hover:text-aqua' : 'border-t border-rule py-4 hover:text-ocean dark:hover:text-aqua'}`}
+              className={`group flex items-center gap-3 ${compact ? 'text-ice hover:text-aqua py-2 text-sm' : 'border-rule hover:text-ocean dark:hover:text-aqua border-t py-4'}`}
             >
               <Icon
                 aria-hidden
                 weight="duotone"
                 className={
                   compact
-                    ? 'size-5 shrink-0 text-aqua'
-                    : 'size-7 shrink-0 text-teal-700 dark:text-aqua'
+                    ? 'text-aqua size-5 shrink-0'
+                    : 'dark:text-aqua size-7 shrink-0 text-teal-700'
                 }
               />
               <span>
                 {title}
                 {!compact && (
-                  <span className="mt-1 block text-sm leading-relaxed text-ink-2">
+                  <span className="text-ink-2 mt-1 block text-sm leading-relaxed">
                     {body}
                   </span>
                 )}
@@ -250,8 +252,13 @@ export function DirectoryGroups({ compact = false }: { compact?: boolean }) {
 export function RelatedLinks({ hrefs }: { hrefs: string[] }) {
   const onlyGuides = hrefs.every((href) => href.startsWith('/guides/'))
   return (
-    <section className="mx-auto w-full max-w-6xl px-4 py-10 text-ink md:px-8">
-      <h2 className="mb-6 font-heading text-3xl font-bold tracking-tight">
+    <section
+      className={cn(
+        'text-ink mx-auto w-full max-w-6xl px-0 pb-0 pt-0',
+        onlyGuides ? 'px-4 pb-12' : ''
+      )}
+    >
+      <h2 className="font-heading mb-6 text-2xl font-bold tracking-tight">
         {onlyGuides ? 'Related guides' : 'Related guides & tools'}
       </h2>
       <div className="grid gap-4 md:grid-cols-3">
@@ -259,14 +266,16 @@ export function RelatedLinks({ hrefs }: { hrefs: string[] }) {
           <Link
             key={href}
             href={href}
-            className="group rounded-2xl bg-ice p-5 hover:bg-teal-100 dark:bg-paper-2 dark:hover:bg-paper-3"
+            className="bg-ice dark:bg-paper-2 dark:hover:bg-paper-3 group rounded-2xl p-5 hover:bg-teal-100"
           >
-            <span className="mb-5 flex items-center justify-between text-teal-700 dark:text-aqua">
+            <span className="dark:text-aqua mb-5 flex items-center justify-between text-teal-700">
               <Icon aria-hidden size={32} weight="duotone" />
               <ArrowUpRight aria-hidden size={20} className="link-arrow" />
             </span>
-            <h3 className="font-heading text-xl font-bold">{title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-ink-2">{body}</p>
+            <h3 className="font-heading text-lg font-bold">{title}</h3>
+            <p className="text-ink-2 mt-2 text-sm font-medium leading-relaxed">
+              {body}
+            </p>
           </Link>
         ))}
       </div>
@@ -278,7 +287,7 @@ export function Library() {
   return (
     <section
       id="guides"
-      className="scroll-mt-16 border-t border-rule bg-surface text-ink"
+      className="border-rule bg-surface text-ink scroll-mt-16 border-t"
     >
       <div className="mx-auto grid max-w-6xl items-start gap-10 px-5 py-12 md:grid-cols-2 md:px-8 md:py-16">
         <div>
@@ -287,13 +296,13 @@ export function Library() {
           </h2>
           <Link
             href="/guides/how-many-glasses-of-water-a-day"
-            className="group mt-5 flex flex-col-reverse gap-2 rounded-3xl bg-ice p-6 dark:bg-paper-2"
+            className="bg-ice dark:bg-paper-2 group mt-5 flex flex-col-reverse gap-2 rounded-3xl p-6"
           >
             <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-teal-700 dark:text-aqua">
+              <span className="dark:text-aqua text-xs font-bold uppercase tracking-widest text-teal-700">
                 Featured guide
               </span>
-              <h3 className="mt-2 max-w-xl font-heading text-2xl font-bold leading-tight tracking-tight md:text-3xl">
+              <h3 className="font-heading mt-2 max-w-xl text-2xl font-bold leading-tight tracking-tight md:text-3xl">
                 How many glasses of water a day should you drink?
               </h3>
               <span className="mt-5 inline-flex items-center gap-2 font-semibold">
@@ -307,7 +316,7 @@ export function Library() {
           </Link>
           <Link
             href="/guides"
-            className="group mt-5 inline-flex items-center gap-2 font-semibold text-teal-700 hover:underline dark:text-aqua"
+            className="dark:text-aqua group mt-5 inline-flex items-center gap-2 font-semibold text-teal-700 hover:underline"
           >
             Browse all guides{' '}
             <ArrowUpRight className="link-arrow" aria-hidden />
@@ -320,7 +329,7 @@ export function Library() {
         >
           <h2
             id="tools-heading"
-            className="mb-5 font-heading text-3xl font-bold leading-tight tracking-tight md:text-4xl"
+            className="font-heading mb-5 text-3xl font-bold leading-tight tracking-tight md:text-4xl"
           >
             Calculators &amp; tools
           </h2>
@@ -328,13 +337,13 @@ export function Library() {
             <Link
               key={href}
               href={href}
-              className="group flex items-center gap-4 border-t border-rule py-4 font-heading text-lg font-semibold hover:text-teal-700 dark:hover:text-aqua"
+              className="border-rule font-heading dark:hover:text-aqua group flex items-center gap-4 border-t py-4 text-lg font-semibold hover:text-teal-700"
             >
               <Icon
                 size={26}
                 weight="duotone"
                 aria-hidden
-                className="shrink-0 text-teal-700 dark:text-aqua"
+                className="dark:text-aqua shrink-0 text-teal-700"
               />
               {title}
               <ArrowUpRight
