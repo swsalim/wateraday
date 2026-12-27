@@ -23,14 +23,6 @@ export const metadata: Metadata = {
     title: config.title,
     description: config.description,
     url: config.url,
-    images: [
-      {
-        url: new URL(absoluteUrl(`/api/og?title=${config.title}`)),
-        width: siteConfig.openGraph.width,
-        height: siteConfig.openGraph.height,
-        alt: siteConfig.openGraph.imageAlt,
-      },
-    ],
     locale: 'en_US',
     type: 'article',
   },
@@ -39,7 +31,6 @@ export const metadata: Metadata = {
     description: config.description,
     card: 'summary_large_image',
     creator: siteConfig.creator,
-    images: [siteConfig.openGraph.image],
   },
 }
 

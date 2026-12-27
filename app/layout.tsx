@@ -44,14 +44,6 @@ export const metadata: Metadata = {
     title: siteConfig.title,
     description: siteConfig.description,
     url: siteConfig.url,
-    images: [
-      {
-        url: siteConfig.openGraph.image,
-        width: siteConfig.openGraph.width,
-        height: siteConfig.openGraph.height,
-        alt: siteConfig.openGraph.imageAlt,
-      },
-    ],
     locale: 'en_US',
     type: 'website',
   },
@@ -65,7 +57,6 @@ export const metadata: Metadata = {
     title: siteConfig.title,
     description: siteConfig.description,
     creator: siteConfig.creator,
-    images: [siteConfig.openGraph.image],
   },
   robots: {
     index: true,

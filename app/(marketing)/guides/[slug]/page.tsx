@@ -4,7 +4,7 @@ import { articles } from '@/content/guides'
 import { CalendarBlank, Clock, User } from '@phosphor-icons/react/ssr'
 
 import { categoryId, guides, type GuideSlug } from '@/config/guides'
-import { siteConfig } from '@/config/site'
+import { ogApiPath } from '@/lib/og/path'
 import { absoluteUrl } from '@/lib/utils'
 import { RelatedLinks } from '@/components/Directory'
 import { GuideArt } from '@/components/guide/GuideArt'
@@ -96,7 +96,7 @@ export default async function GuidePage({ params }: Props) {
       <ArticleJsonLd
         title={title}
         description={metadata.description ?? intro}
-        cover={absoluteUrl(siteConfig.openGraph.image)}
+        cover={absoluteUrl(ogApiPath(title, category))}
         publishedAt={published}
         reviewedBy="Yuyu"
       />

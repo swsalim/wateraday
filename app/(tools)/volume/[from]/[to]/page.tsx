@@ -6,6 +6,7 @@ import { Metric } from '@/types'
 import { ConversionMetrics, isHydrationVolumePair } from '@/config/metrics'
 import { siteConfig } from '@/config/site'
 import { convertValue, getMetricFromSlug } from '@/lib/metrics'
+import { ogApiPath } from '@/lib/og/path'
 import { absoluteUrl } from '@/lib/utils'
 import { RelatedLinks } from '@/components/Directory'
 import ArticleJsonLd from '@/components/StructuredData/ArticleJsonLd'
@@ -56,21 +57,12 @@ export async function generateMetadata({
     openGraph: {
       title: config.title,
       description: config.description,
-      images: [
-        {
-          url: new URL(absoluteUrl(`/api/og?title=${config.title}`)),
-          width: siteConfig.openGraph.width,
-          height: siteConfig.openGraph.height,
-          alt: config.title,
-        },
-      ],
     },
     twitter: {
       title: config.title,
       description: config.description,
       card: 'summary_large_image',
       creator: siteConfig.creator,
-      images: [siteConfig.openGraph.image],
     },
     alternates: {
       canonical: config.url,
@@ -133,7 +125,12 @@ export default async function LiterConversion({
       <ArticleJsonLd
         description={config.description}
         title={config.title}
-        cover={absoluteUrl(`/api/og?title=${config.title}`)}
+        cover={absoluteUrl(
+          ogApiPath(
+            `${sentenceUnit(originalMetricName)} to ${sentenceUnit(targetMetricName)}`,
+            'Converter'
+          )
+        )}
         publishedAt="2022-04-22"
         reviewedBy="Yuyu"
       />

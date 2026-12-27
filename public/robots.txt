@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Allow: /api/og
 
 # Host
 Host: https://www.wateraday.com

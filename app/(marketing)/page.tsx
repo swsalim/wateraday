@@ -32,6 +32,7 @@ export const metadata: Metadata = {
     url: `${homeUrl}/`,
   },
   twitter: {
+    card: 'summary_large_image',
     title: homeTitle,
     description: homeDescription,
   },

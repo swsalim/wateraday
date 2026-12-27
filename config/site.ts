@@ -8,7 +8,7 @@ export const siteConfig: SiteConfig = {
   url: new URL('https://www.wateraday.com'),
   openGraph: {
     image: '/images/og-default.png',
-    imageAlt: 'Banner for wateraday.com',
+    imageAlt: 'Water a Day daily water intake calculator',
     width: '1200',
     height: '630',
   },

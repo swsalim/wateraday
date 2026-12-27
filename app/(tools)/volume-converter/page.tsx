@@ -6,6 +6,7 @@ import { ArrowRight } from '@phosphor-icons/react/ssr'
 import { ConversionMetrics } from '@/config/metrics'
 import { siteConfig } from '@/config/site'
 import { convertValue, getMetricFromSlug } from '@/lib/metrics'
+import { ogApiPath } from '@/lib/og/path'
 import { absoluteUrl } from '@/lib/utils'
 import { RelatedLinks } from '@/components/Directory'
 import ArticleJsonLd from '@/components/StructuredData/ArticleJsonLd'
@@ -32,14 +33,6 @@ export const metadata: Metadata = {
     title: config.title,
     description: config.description,
     url: config.url,
-    images: [
-      {
-        url: new URL(absoluteUrl(`/api/og?title=${config.title}`)),
-        width: siteConfig.openGraph.width,
-        height: siteConfig.openGraph.height,
-        alt: siteConfig.openGraph.imageAlt,
-      },
-    ],
     locale: 'en_US',
     type: 'website',
   },
@@ -48,14 +41,6 @@ export const metadata: Metadata = {
     description: config.description,
     card: 'summary_large_image',
     creator: siteConfig.creator,
-    images: [
-      {
-        url: new URL(absoluteUrl(`/api/og?title=${config.title}`)),
-        width: siteConfig.openGraph.width,
-        height: siteConfig.openGraph.height,
-        alt: siteConfig.openGraph.imageAlt,
-      },
-    ],
   },
 }
 export default async function Home() {
@@ -68,7 +53,7 @@ export default async function Home() {
       <ArticleJsonLd
         description={config.description}
         title={config.title}
-        cover={absoluteUrl(`/api/og?title=${config.title}`)}
+        cover={absoluteUrl(ogApiPath('Liquid volume converter', 'Converter'))}
         publishedAt="2022-04-22"
         reviewedBy="Yuyu"
       />

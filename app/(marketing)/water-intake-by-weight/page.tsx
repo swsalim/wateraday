@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 import { siteConfig } from '@/config/site'
+import { ogApiPath } from '@/lib/og/path'
 import { absoluteUrl } from '@/lib/utils'
 import { RelatedLinks } from '@/components/Directory'
 import { NATIONAL_ACADEMIES_WATER_URL } from '@/components/home/HomeSourcesFaq'
@@ -67,7 +68,9 @@ export default function WaterIntakeByWeightPage() {
       <ArticleJsonLd
         title={title}
         description={description}
-        cover={absoluteUrl(siteConfig.openGraph.image)}
+        cover={absoluteUrl(
+          ogApiPath('Water intake by weight calculator and chart', 'Calculator')
+        )}
         publishedAt="2026-12-18"
         reviewedBy="Yuyu"
       />
