@@ -38,7 +38,7 @@ export const ConversionMetrics: ConversionMetricsConfig = [
     slug: 'us-legal-cup',
     abbreviations: 'cup',
     description:
-      '<p>A U.S. cup is a unit of volume equal to 1/16th of a U.S. gallon, or about 236 milliliters.</p>',
+      '<p>A US legal cup is 240 milliliters. A US customary cup is slightly smaller at about 236.6 milliliters.</p>',
   },
   {
     name: 'US fluid ounce',
@@ -196,4 +196,21 @@ export const ConversionFactors: { [key: string]: number } = {
   'imperial-teaspoon': 0.00591939,
   'cubic-foot': 28.3168,
   'cubic-inch': 0.0163871,
+}
+
+/** Core drinking-water volume units kept indexed in sitemap.xml (5 × 4 = 20 pairs). */
+export const HYDRATION_METRIC_SLUGS = new Set<string>([
+  'us-liquid-gallon',
+  'us-legal-cup',
+  'us-fluid-ounce',
+  'liter',
+  'milliliter',
+])
+
+export function isHydrationVolumePair(from: string, to: string): boolean {
+  return (
+    from !== to &&
+    HYDRATION_METRIC_SLUGS.has(from) &&
+    HYDRATION_METRIC_SLUGS.has(to)
+  )
 }

@@ -1,138 +1,156 @@
-import { SlidersHorizontal } from '@phosphor-icons/react/ssr'
+'use client'
 
-import { Mark } from '@/components/Mark'
+import { useState } from 'react'
+import Link from 'next/link'
+import {
+  ArrowUpRight,
+  Heartbeat,
+  PersonSimpleRun,
+  Sun,
+} from '@phosphor-icons/react/ssr'
 
-/**
- * Factors affecting water need - each factor gets a distinct composition.
- * No identical card grid.
- */
+import { calculateWaterIntakeMl } from '@/lib/water-intake'
+
+const activityLevels = [
+  ['rare', 'Low'],
+  ['occasional', 'Moderate'],
+  ['weekly', 'High'],
+  ['daily', 'Very high'],
+] as const
+
+const factors = [
+  {
+    icon: PersonSimpleRun,
+    title: 'Movement',
+    text: 'Longer, harder workouts usually mean more sweat. Compare your weight before and after a session to estimate fluid loss.',
+    href: '/sweat-rate-calculator',
+    link: 'Measure sweat rate',
+  },
+  {
+    icon: Sun,
+    title: 'Heat & environment',
+    text: 'Heat and humidity can increase sweating even at rest. Dry air, altitude and long flights can also affect fluid loss.',
+    href: '/guides/dehydration',
+    link: 'Recognize dehydration',
+  },
+  {
+    icon: Heartbeat,
+    title: 'Health & life stage',
+    text: 'Pregnancy, breastfeeding, fever and some medications change fluid needs. Follow your clinician’s advice if you have a fluid restriction.',
+    href: '/guides/water-intake-pregnancy',
+    link: 'Pregnancy & breastfeeding',
+  },
+]
+
 export function WaterFactors() {
+  const [weight, setWeight] = useState(70)
   return (
-    <section
-      className="bg-mist dark:bg-paper"
-      aria-labelledby="factors-heading"
-    >
-      <div className="mx-auto max-w-[1400px] px-4 py-16 md:px-8 md:py-24">
-        <Mark icon={SlidersHorizontal} size={36} className="mb-4" />
+    <section className="bg-paper text-ink" aria-labelledby="factors-heading">
+      <div className="mx-auto max-w-6xl px-5 py-12 md:px-8 md:py-16">
+        <p className="mb-3 text-xs font-bold uppercase tracking-widest text-teal-700 dark:text-aqua">
+          Personal factors
+        </p>
         <h2
           id="factors-heading"
-          className="max-w-2xl font-heading text-[clamp(2rem,5vw,3.25rem)] font-bold tracking-tight text-ink"
+          className="font-heading text-3xl font-bold leading-tight tracking-tight md:text-4xl"
         >
           What changes your water needs?
         </h2>
-        <p className="mt-4 max-w-[55ch] text-base leading-relaxed text-ink-2">
-          Daily intake is personal. Size, movement, heat, and health all shift
-          how much you need.
-        </p>
-
-        <div className="mt-14 space-y-16 md:mt-20 md:space-y-24">
-          {/* BODY - measurement scale */}
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:items-end">
-            <div className="md:col-span-5">
-              <h3 className="font-heading text-xl font-bold text-ink md:text-2xl">
-                Body
-              </h3>
-              <p className="mt-3 max-w-[42ch] text-base leading-relaxed text-ink-2">
-                Larger bodies typically need more fluid to keep circulating
-                volume and temperature stable.
-              </p>
-            </div>
-            <div className="md:col-span-7">
-              <div
-                className="relative h-16 w-full overflow-hidden rounded-[var(--radius-panel)] border border-rule bg-ice dark:bg-paper-2"
-                role="img"
-                aria-label="Scale visualization from lighter to heavier body size"
+        <div className="mt-8 grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+          <div className="min-w-0 rounded-3xl border border-rule bg-surface p-5 sm:p-8">
+            <h3 className="font-heading text-2xl font-bold tracking-tight">
+              Body weight &amp; activity
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-ink-2">
+              Move the slider to compare daily estimates for a 30-year-old man,
+              175 cm tall, at four activity levels.
+            </p>
+            <label
+              className="mt-6 flex items-center justify-between font-semibold"
+              htmlFor="example-weight"
+            >
+              Example weight
+              <span className="font-heading text-2xl tabular-nums text-teal-700 dark:text-aqua">
+                {weight} kg
+              </span>
+            </label>
+            <input
+              id="example-weight"
+              type="range"
+              min="40"
+              max="130"
+              value={weight}
+              aria-valuetext={`${weight} kilograms`}
+              onChange={(e) => setWeight(Number(e.target.value))}
+              className="h-10 w-full cursor-pointer accent-teal-700 dark:accent-aqua"
+            />
+            <ul
+              aria-label="Estimated litres per day by activity level"
+              className="mt-3 space-y-4"
+            >
+              {activityLevels.map(([activity, label]) => {
+                const litres =
+                  calculateWaterIntakeMl({
+                    gender: 'male',
+                    age: 30,
+                    height: 175,
+                    weight,
+                    activity,
+                  }) / 1000
+                return (
+                  <li
+                    key={activity}
+                    className="flex items-center gap-3 text-sm"
+                  >
+                    <span className="w-16 shrink-0">{label}</span>
+                    <div
+                      aria-hidden
+                      className="h-4 flex-1 overflow-hidden rounded-full bg-paper-2"
+                    >
+                      <div
+                        className="bg-linear-to-r h-full origin-left rounded-full from-teal-700 to-teal-400 motion-safe:transition-transform"
+                        style={{ transform: `scaleX(${litres / 4.5})` }}
+                      />
+                    </div>
+                    <span className="w-12 text-right font-semibold tabular-nums">
+                      {litres.toFixed(1)} L
+                    </span>
+                  </li>
+                )
+              })}
+            </ul>
+            <p className="mt-6 border-t border-rule pt-4 text-sm leading-relaxed text-ink-2">
+              This example uses the calculator’s formula.{' '}
+              <Link
+                href="/#calculator"
+                className="font-semibold text-teal-700 underline underline-offset-4 dark:text-aqua"
               >
-                <div className="absolute inset-y-0 left-0 w-[38%] bg-ocean/25" />
-                <div className="absolute inset-y-0 left-0 w-[62%] border-r-2 border-ocean bg-ocean/45" />
-                <div className="absolute inset-x-0 bottom-2 flex justify-between px-3 font-measure text-sm text-ink-3">
-                  <span>smaller</span>
-                  <span className="text-ocean">more water</span>
-                  <span>larger</span>
+                Use your own details
+              </Link>
+            </p>
+          </div>
+          <div className="divide-y divide-rule">
+            {factors.map(({ icon: Icon, title, text, href, link }) => (
+              <div key={href} className="flex gap-4 py-5 first:pt-0 last:pb-0">
+                <Icon
+                  weight="duotone"
+                  size={32}
+                  aria-hidden
+                  className="shrink-0 text-teal-700 dark:text-aqua"
+                />
+                <div>
+                  <h3 className="font-heading text-xl font-bold">{title}</h3>
+                  <p className="mt-1 leading-relaxed text-ink-2">{text}</p>
+                  <Link
+                    href={href}
+                    className="group mt-2 inline-flex items-center gap-1 text-sm font-bold text-teal-700 hover:underline dark:text-aqua"
+                  >
+                    {link}
+                    <ArrowUpRight className="link-arrow" aria-hidden />
+                  </Link>
                 </div>
               </div>
-            </div>
-          </div>
-
-          {/* MOVEMENT - activity steps */}
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
-            <div className="md:col-span-4">
-              <h3 className="font-heading text-xl font-bold text-ink md:text-2xl">
-                Movement
-              </h3>
-              <p className="mt-3 max-w-[40ch] text-base leading-relaxed text-ink-2">
-                Sweat loss climbs with intensity. Training days often need an
-                extra glass or two beyond a desk day.
-              </p>
-            </div>
-            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 md:col-span-8">
-              {[
-                { label: 'Low', bar: 'h-10' },
-                { label: 'Moderate', bar: 'h-16' },
-                { label: 'High', bar: 'h-24' },
-                { label: 'Very high', bar: 'h-32' },
-              ].map((item) => (
-                <li
-                  key={item.label}
-                  className="flex flex-col items-center justify-end gap-2 border border-rule bg-foam px-2 py-4 dark:bg-surface"
-                >
-                  <div
-                    className={`w-full max-w-[3rem] rounded-t-[var(--radius-button)] bg-gradient-to-t from-ocean to-aqua ${item.bar}`}
-                    aria-hidden
-                  />
-                  <span className="text-center text-base font-medium text-ink">
-                    {item.label}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* HEAT - temperature strip */}
-          <div className="overflow-hidden border border-rule">
-            <div
-              className="h-3 w-full bg-gradient-to-r from-ice via-aqua to-ocean"
-              aria-hidden
-            />
-            <div className="grid grid-cols-1 gap-6 bg-foam p-6 dark:bg-surface md:grid-cols-2 md:p-10">
-              <div>
-                <h3 className="font-heading text-xl font-bold text-ink md:text-2xl">
-                  Heat
-                </h3>
-                <p className="mt-3 text-base leading-relaxed text-ink-2">
-                  Hot or humid air raises sweat rate even when you are not
-                  exercising. Cool, dry rooms usually need less.
-                </p>
-              </div>
-              <p className="self-end font-heading text-4xl font-bold tracking-tight text-ocean md:text-5xl">
-                + climate
-                <span className="mt-2 block font-sans text-base font-normal leading-relaxed text-ink-2">
-                  Plan an extra bottle on travel days and summer afternoons.
-                </span>
-              </p>
-            </div>
-          </div>
-
-          {/* ENVIRONMENT + HEALTH as split stack */}
-          <div className="grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-16">
-            <div className="border-t border-rule pt-6">
-              <h3 className="font-heading text-xl font-bold text-ink md:text-2xl">
-                Environment
-              </h3>
-              <p className="mt-3 text-base leading-relaxed text-ink-2">
-                Altitude, dry indoor air, and long flights increase fluid loss.
-                Cabin humidity is often very low.
-              </p>
-            </div>
-            <div className="border-t border-rule pt-6">
-              <h3 className="font-heading text-xl font-bold text-ink md:text-2xl">
-                Health and life stage
-              </h3>
-              <p className="mt-3 text-base leading-relaxed text-ink-2">
-                Pregnancy, breastfeeding, fever, and some medications change
-                requirements. Talk with a clinician when needs feel unclear.
-              </p>
-            </div>
+            ))}
           </div>
         </div>
       </div>

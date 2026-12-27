@@ -27,7 +27,10 @@ export function convertValue(
   const valueInBaseUnit = value * fromFactor
   const convertedValue = valueInBaseUnit / toFactor
 
-  // Round the converted value to 4 decimal places
+  // Fixed decimal rounding loses small volumes, e.g. 1 mL in cubic meters.
+  if (Math.abs(convertedValue) < 0.1) {
+    return Number(convertedValue.toPrecision(6)).toString()
+  }
   const roundedValue = parseFloat(convertedValue.toFixed(4))
 
   // If the rounded value is very close to an integer, round it to the nearest integer

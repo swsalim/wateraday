@@ -1,110 +1,112 @@
 'use client'
 
-import React, { useEffect, useState } from 'react'
+import { useRef } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { AnimatePresence, motion } from 'framer-motion'
+import { ArrowUpRight, Drop, List, X } from '@phosphor-icons/react/ssr'
 
-import { ArrowsLeftRight, BookOpen, Drop } from '@phosphor-icons/react/ssr'
+import type { MainNavItem } from 'types'
 
-import { MainNavItem } from 'types'
-import { siteConfig } from '@/config/site'
-import { cn } from '@/lib/utils'
-import Logo from '@/components/Logo'
-import { ThemeToggle } from '@/components/ThemeToggle'
+import { ThemeToggle } from './ThemeToggle'
 
-const navIcons: Record<string, typeof Drop> = {
-  '/#calculator': Drop,
-  '/dehydration': BookOpen,
-  '/volume-converter': ArrowsLeftRight,
-}
-
-interface MainNavProps {
-  items?: MainNavItem[]
-  children?: React.ReactNode
-}
-
-export function MainNav({ items }: MainNavProps) {
+export function MainNav({ items = [] }: { items?: MainNavItem[] }) {
   const pathname = usePathname()
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
-  const [scrolled, setScrolled] = useState(false)
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
-  function isActive(href: string) {
-    if (href.startsWith('/#')) return pathname === '/'
-    return pathname.startsWith(href)
-  }
-
+  const menu = useRef<HTMLDivElement>(null)
+  const active =
+    pathname === '/'
+      ? '/#calculator'
+      : pathname === '/about'
+        ? pathname
+        : /calculator|converter|^\/volume\/|oz-to-liters|urine-color|by-weight/.test(
+              pathname
+            )
+          ? '/#tools'
+          : '/guides'
+  const primary = [
+    { title: 'Calculator', href: '/#calculator' },
+    { title: 'Tools', href: '/#tools' },
+    { title: 'Guides', href: '/guides' },
+    { title: 'About', href: '/about' },
+  ]
   return (
     <nav
-      className={cn(
-        'isolate mx-auto flex max-w-[1400px] items-center justify-between gap-3 py-3 transition-[padding] duration-[var(--dur-mid)]',
-        scrolled ? 'py-2.5' : 'py-3'
-      )}
       aria-label="Global"
-      data-scrolled={scrolled || undefined}
+      className="mx-auto flex h-16 max-w-7xl items-center gap-3"
     >
       <Link
         href="/"
-        className="rounded-[var(--radius-button)] transition-opacity duration-[var(--dur-short)] hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+        className="mr-auto flex items-center gap-2 font-heading text-xl font-semibold tracking-tight"
       >
-        <div className="flex items-center gap-2">
-          <Logo />
-          <span className="hidden font-heading text-sm font-semibold tracking-tight text-ink sm:inline-block md:text-base">
-            {siteConfig.siteName}
-          </span>
-        </div>
+        <Drop
+          size={28}
+          weight="duotone"
+          aria-hidden
+          className="text-teal-700 dark:text-aqua"
+        />
+        Water a Day
       </Link>
-      <div className="flex items-center gap-1 sm:gap-2">
-        {items?.length ? (
-          <div className="flex flex-row gap-0.5 sm:gap-1">
-            {items.map((item, index) => {
-              const NavIcon = navIcons[item.href]
-              return (
-              <Link
-                key={item.href}
-                href={item.disabled ? '#' : item.href}
-                className={cn(
-                  'relative whitespace-nowrap px-2.5 py-2 font-heading text-sm font-medium tracking-tight transition-colors duration-[var(--dur-short)] sm:px-3 md:text-base',
-                  isActive(item.href) ? 'text-ink' : 'text-ink-2',
-                  item.disabled && 'cursor-not-allowed opacity-80',
-                  'rounded-[var(--radius-button)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus'
-                )}
-                onMouseEnter={() => setHoveredIndex(index)}
-                onMouseLeave={() => setHoveredIndex(null)}
-              >
-                {NavIcon ? (
-                  <NavIcon
-                    size={18}
-                    weight="duotone"
-                    aria-hidden
-                    className="mr-1.5 inline align-[-0.2em] text-ocean dark:text-aqua"
-                  />
-                ) : null}
-                <AnimatePresence>
-                  {hoveredIndex === index && (
-                    <motion.span
-                      className="absolute inset-x-1 bottom-1 h-px bg-ocean"
-                      layoutId="navWaterline"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1, transition: { duration: 0.15 } }}
-                      exit={{ opacity: 0, transition: { duration: 0.1 } }}
-                    />
-                  )}
-                </AnimatePresence>
-                <span className="relative z-10">{item.title}</span>
-              </Link>
-              )
-            })}
-          </div>
-        ) : null}
-        <ThemeToggle />
+      <div className="hidden h-full gap-7 md:flex">
+        {primary.map(({ href, title }) => (
+          <Link
+            key={href}
+            href={href}
+            aria-current={active === href ? 'location' : undefined}
+            className="hover:text-teal-700 aria-current:border-current flex items-center border-b-2 border-transparent text-sm font-semibold dark:hover:text-aqua"
+          >
+            {title}
+          </Link>
+        ))}
+      </div>
+      <ThemeToggle />
+      <button
+        type="button"
+        aria-label="Open navigation"
+        popoverTarget="site-menu"
+        className="grid size-11 place-items-center rounded-xl bg-paper-2 md:hidden"
+      >
+        <List size={24} />
+      </button>
+      <div
+        popover="auto"
+        id="site-menu"
+        ref={menu}
+        className="site-menu fixed inset-x-0 top-0 m-0 max-h-dvh w-full max-w-none overflow-y-auto bg-surface px-5 pb-6 text-ink shadow-xl"
+      >
+        <div className="flex h-16 items-center justify-between">
+          <span className="font-heading text-xl font-semibold">
+            Water a Day
+          </span>
+          <button
+            type="button"
+            aria-label="Close navigation"
+            popoverTarget="site-menu"
+            className="grid size-11 place-items-center"
+          >
+            <X size={24} />
+          </button>
+        </div>
+        {[primary, items.filter((item) => item.href !== '/#calculator')].map(
+          (links, index) => (
+            <div key={index}>
+              {index === 1 && (
+                <p className="text-teal-700 mb-2 mt-6 text-xs font-bold uppercase tracking-widest dark:text-aqua">
+                  Quick links
+                </p>
+              )}
+              {links.map(({ title, href }) => (
+                <Link
+                  href={href}
+                  key={href}
+                  onClick={() => menu.current?.hidePopover()}
+                  className="group flex items-center justify-between border-t border-rule py-3 font-heading text-lg"
+                >
+                  {title}
+                  <ArrowUpRight className="link-arrow" aria-hidden />
+                </Link>
+              ))}
+            </div>
+          )
+        )}
       </div>
     </nav>
   )

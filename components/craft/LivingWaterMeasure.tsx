@@ -94,7 +94,7 @@ export function LivingWaterMeasure({
           </p>
           <p className="mt-1 font-heading text-[length:var(--text-display-s)] font-semibold tracking-tight text-ink tabular-nums">
             <span className="tabular-nums">{formatVolume(liters, 1)}</span>
-            <span className="ml-1 font-measure text-lg font-normal text-ocean">
+            <span className="ml-1 font-measure text-lg font-normal text-ocean dark:text-aqua">
               L
             </span>
           </p>

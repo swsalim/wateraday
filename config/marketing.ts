@@ -7,12 +7,20 @@ export const marketingConfig: MarketingConfig = {
       href: '/#calculator',
     },
     {
-      title: 'Learn',
-      href: '/dehydration',
+      title: 'Bottles',
+      href: '/water-bottle-calculator',
     },
     {
-      title: 'Conversions',
-      href: '/volume-converter',
+      title: 'Oz to L',
+      href: '/oz-to-liters',
+    },
+    {
+      title: 'Urine Chart',
+      href: '/urine-color-chart',
+    },
+    {
+      title: 'Learn',
+      href: '/guides/water-intake-guidelines',
     },
   ],
 }

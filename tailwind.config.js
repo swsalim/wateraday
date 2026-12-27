@@ -15,6 +15,7 @@ const config = {
       transparent: 'transparent',
       current: 'currentColor',
       white: colors.white,
+      teal: colors.teal,
       rose: colors.rose,
       red: colors.red,
       gray: colors.stone,
